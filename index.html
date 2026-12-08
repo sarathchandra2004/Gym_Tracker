@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Gym Tracker</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#14181f" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <h1>🏋️ Gym Tracker</h1>
+  <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙️</button>
+</header>
+
+<main>
+  <section class="day-nav">
+    <button id="prevDay" class="icon-btn">‹</button>
+    <div class="day-label">
+      <span id="dayDate">Today</span>
+      <span id="dayCalories" class="day-calories">0 kcal</span>
+    </div>
+    <button id="nextDay" class="icon-btn">›</button>
+  </section>
+
+  <section id="logList" class="log-list">
+    <p class="empty-state">No exercises logged yet. Tap "+ Add Exercise" to start.</p>
+  </section>
+
+  <button id="addExerciseBtn" class="primary-btn">+ Add Exercise</button>
+
+  <section class="history">
+    <h2>Recent Days</h2>
+    <div id="historyList" class="history-list"></div>
+  </section>
+</main>
+
+<!-- Exercise picker overlay -->
+<div id="pickerOverlay" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>Choose Exercise</h2>
+      <button id="closePicker" class="icon-btn">✕</button>
+    </div>
+    <input id="searchInput" type="search" placeholder="Search exercises..." class="search-input" />
+    <div id="categoryTabs" class="category-tabs"></div>
+    <div id="exerciseGrid" class="exercise-grid"></div>
+  </div>
+</div>
+
+<!-- Add set/reps overlay -->
+<div id="entryOverlay" class="overlay hidden">
+  <div class="sheet small">
+    <div class="sheet-header">
+      <h2 id="entryExerciseName">Exercise</h2>
+      <button id="closeEntry" class="icon-btn">✕</button>
+    </div>
+    <img id="entryImage" class="entry-image" alt="" />
+    <div class="field-row">
+      <label>Sets</label>
+      <input id="entrySets" type="number" min="1" value="3" />
+    </div>
+    <div class="field-row">
+      <label>Reps per set</label>
+      <input id="entryReps" type="number" min="1" value="10" />
+    </div>
+    <div class="field-row">
+      <label>Weight used (kg, optional)</label>
+      <input id="entryWeight" type="number" min="0" step="0.5" placeholder="e.g. 40" />
+    </div>
+    <div class="field-row">
+      <label>Est. duration (min)</label>
+      <input id="entryDuration" type="number" min="0" step="0.1" />
+    </div>
+    <div class="calorie-preview">
+      Estimated burn: <strong id="entryCalories">0</strong> kcal
+    </div>
+    <p class="hint">Estimate uses MET value × your bodyweight × duration. Adjust duration if you timed yourself.</p>
+    <button id="saveEntry" class="primary-btn">Add to Log</button>
+  </div>
+</div>
+
+<!-- Settings overlay -->
+<div id="settingsOverlay" class="overlay hidden">
+  <div class="sheet small">
+    <div class="sheet-header">
+      <h2>Settings</h2>
+      <button id="closeSettings" class="icon-btn">✕</button>
+    </div>
+    <div class="field-row">
+      <label>Your bodyweight (kg)</label>
+      <input id="bodyWeightInput" type="number" min="20" step="0.5" />
+    </div>
+    <p class="hint">Used to estimate calories burned (MET formula). Update any time your weight changes.</p>
+    <button id="saveSettings" class="primary-btn">Save</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

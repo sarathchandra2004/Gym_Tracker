@@ -59,6 +59,16 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
 .log-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
 .empty-state { color: var(--text-dim); text-align: center; padding: 24px 8px; }
 
+.log-group-header {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 14px 2px 0;
+}
+.log-group-header:first-child { margin-top: 0; }
+
 .log-item {
   background: var(--surface);
   border-radius: var(--radius);
@@ -72,10 +82,13 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
 .log-item .details .name { font-weight: 600; }
 .log-item .details .meta { color: var(--text-dim); font-size: 0.85rem; }
 .log-item .cals { color: var(--accent); font-weight: 600; white-space: nowrap; }
-.log-item .delete-btn {
-  background: none; border: none; color: var(--danger);
-  font-size: 1.1rem; padding: 4px 6px;
+.log-item-actions { display: flex; flex-direction: column; gap: 2px; }
+.log-item .delete-btn, .log-item .edit-btn {
+  background: none; border: none;
+  font-size: 1rem; padding: 4px 6px;
 }
+.log-item .delete-btn { color: var(--danger); }
+.log-item .edit-btn { color: var(--text-dim); }
 
 .primary-btn {
   display: block;
@@ -132,6 +145,32 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
   margin-bottom: 12px;
 }
 .sheet-header h2 { margin: 0; font-size: 1.1rem; }
+.header-actions { display: flex; gap: 6px; }
+
+.manage-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.manage-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.manage-row img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
+.manage-row .mr-info { flex: 1; min-width: 0; }
+.manage-row .mr-info .mr-name { font-weight: 600; font-size: 0.9rem; }
+.manage-row .mr-info .mr-meta { color: var(--text-dim); font-size: 0.78rem; }
+.manage-row .mr-actions { display: flex; gap: 4px; }
+.manage-row .mr-actions button {
+  background: var(--surface-2);
+  border: none;
+  color: var(--text);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 0.95rem;
+}
+.manage-row .mr-actions button.mr-delete { color: var(--danger); }
 
 .search-input {
   width: 100%;
@@ -186,6 +225,20 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
 .exercise-card .ec-meta { padding: 0 10px 10px; font-size: 0.75rem; color: var(--text-dim); }
 
 .entry-image { width: 100%; max-height: 160px; object-fit: cover; border-radius: var(--radius); margin-bottom: 12px; }
+
+.sets-container { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.set-row { display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 10px; padding: 8px 10px; }
+.set-row .set-label { width: 46px; flex-shrink: 0; font-size: 0.85rem; color: var(--text-dim); }
+.set-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-2);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+}
 
 .field-row { margin-bottom: 12px; }
 .field-row label { display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 4px; }

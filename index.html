@@ -43,11 +43,60 @@
   <div class="sheet">
     <div class="sheet-header">
       <h2>Choose Exercise</h2>
-      <button id="closePicker" class="icon-btn">✕</button>
+      <div class="header-actions">
+        <button id="manageExercisesBtn" class="icon-btn" aria-label="Manage exercises">✎</button>
+        <button id="closePicker" class="icon-btn">✕</button>
+      </div>
     </div>
     <input id="searchInput" type="search" placeholder="Search exercises..." class="search-input" />
     <div id="categoryTabs" class="category-tabs"></div>
     <div id="exerciseGrid" class="exercise-grid"></div>
+  </div>
+</div>
+
+<!-- Manage exercises overlay -->
+<div id="manageOverlay" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>Manage Exercises</h2>
+      <button id="closeManage" class="icon-btn">✕</button>
+    </div>
+    <button id="addNewExerciseBtn" class="primary-btn">+ Add New Exercise</button>
+    <div id="manageList" class="manage-list"></div>
+  </div>
+</div>
+
+<!-- Add/edit exercise form overlay -->
+<div id="exerciseFormOverlay" class="overlay hidden">
+  <div class="sheet small">
+    <div class="sheet-header">
+      <h2 id="exerciseFormTitle">Add Exercise</h2>
+      <button id="closeExerciseForm" class="icon-btn">✕</button>
+    </div>
+    <input type="hidden" id="formExerciseId" />
+    <div class="field-row">
+      <label>Name</label>
+      <input id="formName" type="text" placeholder="e.g. Cable Bicep Curl" />
+    </div>
+    <div class="field-row">
+      <label>Category</label>
+      <input id="formCategory" type="text" list="categoryOptions" placeholder="e.g. Biceps" />
+      <datalist id="categoryOptions"></datalist>
+    </div>
+    <div class="field-row">
+      <label>Equipment (optional)</label>
+      <input id="formEquipment" type="text" placeholder="e.g. cable" />
+    </div>
+    <div class="field-row">
+      <label>MET value</label>
+      <input id="formMet" type="number" min="1" max="20" step="0.1" placeholder="e.g. 3.5" />
+    </div>
+    <div class="field-row">
+      <label>Image URL (optional)</label>
+      <input id="formImage" type="text" placeholder="https://... or leave blank" />
+    </div>
+    <p class="hint">MET (Metabolic Equivalent) drives the calorie estimate — higher means more intense. 3-4 for light machine/isolation work, 5-6 for compound lifts, 8+ for vigorous bodyweight/cardio moves.</p>
+    <button id="saveExerciseForm" class="primary-btn">Save Exercise</button>
   </div>
 </div>
 
@@ -60,17 +109,10 @@
     </div>
     <img id="entryImage" class="entry-image" alt="" />
     <div class="field-row">
-      <label>Sets</label>
-      <input id="entrySets" type="number" min="1" value="3" />
+      <label>Number of sets</label>
+      <input id="entrySetsCount" type="number" min="1" max="20" value="3" />
     </div>
-    <div class="field-row">
-      <label>Reps per set</label>
-      <input id="entryReps" type="number" min="1" value="10" />
-    </div>
-    <div class="field-row">
-      <label>Weight used (kg, optional)</label>
-      <input id="entryWeight" type="number" min="0" step="0.5" placeholder="e.g. 40" />
-    </div>
+    <div id="setsContainer" class="sets-container"></div>
     <div class="field-row">
       <label>Est. duration (min)</label>
       <input id="entryDuration" type="number" min="0" step="0.1" />

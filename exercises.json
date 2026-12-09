@@ -1,69 +1,5 @@
 [
   {
-    "id": "Barbell_Curl",
-    "name": "Barbell Curl",
-    "category": "Arms",
-    "equipment": "barbell",
-    "primaryMuscles": [
-      "biceps"
-    ],
-    "image": "assets/images/Barbell_Curl.jpg",
-    "met": 3.5,
-    "instructions": [
-      "Stand up with your torso upright while holding a barbell at a shoulder-width grip. The palm of your hands should be facing forward and the elbows should be close to the torso. This will be your starting position.",
-      "While holding the upper arms stationary, curl the weights forward while contracting the biceps as you breathe out. Tip: Only the forearms should move.",
-      "Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second and squeeze the biceps hard."
-    ]
-  },
-  {
-    "id": "Hammer_Curls",
-    "name": "Hammer Curls",
-    "category": "Arms",
-    "equipment": "dumbbell",
-    "primaryMuscles": [
-      "biceps"
-    ],
-    "image": "assets/images/Hammer_Curls.jpg",
-    "met": 3.5,
-    "instructions": [
-      "Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.",
-      "The palms of the hands should be facing your torso. This will be your starting position.",
-      "Now, while holding your upper arm stationary, exhale and curl the weight forward while contracting the biceps. Continue to raise the weight until the biceps are fully contracted and the dumbbell is at shoulder level. Hold the contracted position for a brief moment as you squeeze the biceps. Tip: Focus on keeping the elbow stationary and only moving your forearm."
-    ]
-  },
-  {
-    "id": "Dips_-_Triceps_Version",
-    "name": "Triceps Dips",
-    "category": "Arms",
-    "equipment": "body only",
-    "primaryMuscles": [
-      "triceps"
-    ],
-    "image": "assets/images/Dips_-_Triceps_Version.jpg",
-    "met": 6.0,
-    "instructions": [
-      "To get into the starting position, hold your body at arm's length with your arms nearly locked above the bars.",
-      "Now, inhale and slowly lower yourself downward. Your torso should remain upright and your elbows should stay close to your body. This helps to better focus on tricep involvement. Lower yourself until there is a 90 degree angle formed between the upper arm and forearm.",
-      "Then, exhale and push your torso back up using your triceps to bring your body back to the starting position."
-    ]
-  },
-  {
-    "id": "Triceps_Pushdown",
-    "name": "Triceps Pushdown",
-    "category": "Arms",
-    "equipment": "cable",
-    "primaryMuscles": [
-      "triceps"
-    ],
-    "image": "assets/images/Triceps_Pushdown.jpg",
-    "met": 3.0,
-    "instructions": [
-      "Attach a straight or angled bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.",
-      "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. This is your starting position.",
-      "Using the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement."
-    ]
-  },
-  {
     "id": "Barbell_Deadlift",
     "name": "Barbell Deadlift",
     "category": "Back",
@@ -96,8 +32,24 @@
     ]
   },
   {
+    "id": "Close-Grip_Front_Lat_Pulldown",
+    "name": "Lat Pulldown (Close Grip)",
+    "category": "Back",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "image": "assets/images/Close-Grip_Front_Lat_Pulldown.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+      "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+      "As you have both arms extended in front of you - while holding the bar at the chosen grip width - bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position."
+    ]
+  },
+  {
     "id": "Full_Range-Of-Motion_Lat_Pulldown",
-    "name": "Lat Pulldown",
+    "name": "Lat Pulldown (Standard)",
     "category": "Back",
     "equipment": "cable",
     "primaryMuscles": [
@@ -108,6 +60,54 @@
     "instructions": [
       "Either standing or seated on a high bench, grasp two stirrup cables that are attached to the high pulleys. Grab with the opposing hand so your arms are crisscrossed about you and your palms are facing forward.",
       "Keeping your chest up and maintaining a slight arch in your lower back, pull the handles down as if you were doing a regular pulldown. The range of motion will be more of an arc. During the movement, rotate your hands so that in the bottom position your palms face each other rather than forward. Return slowly to the starting position and repeat."
+    ]
+  },
+  {
+    "id": "Underhand_Cable_Pulldowns",
+    "name": "Lat Pulldown (Underhand)",
+    "category": "Back",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "image": "assets/images/Underhand_Cable_Pulldowns.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Sit down on a pull-down machine with a wide bar attached to the top pulley. Adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+      "Grab the pull-down bar with the palms facing your torso (a supinated grip). Make sure that the hands are placed closer than the shoulder width.",
+      "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position."
+    ]
+  },
+  {
+    "id": "V-Bar_Pulldown",
+    "name": "Lat Pulldown (V-Bar)",
+    "category": "Back",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "image": "assets/images/V-Bar_Pulldown.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Sit down on a pull-down machine with a V-Bar attached to the top pulley.",
+      "Adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+      "Grab the V-bar with the palms facing each other (a neutral grip). Stick your chest out and lean yourself back slightly (around 30-degrees) in order to better engage the lats. This will be your starting position."
+    ]
+  },
+  {
+    "id": "Wide-Grip_Lat_Pulldown",
+    "name": "Lat Pulldown (Wide Grip)",
+    "category": "Back",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "image": "assets/images/Wide-Grip_Lat_Pulldown.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+      "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+      "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position."
     ]
   },
   {
@@ -143,6 +143,182 @@
     ]
   },
   {
+    "id": "Elevated_Cable_Rows",
+    "name": "Seated Cable Row (Elevated)",
+    "category": "Back",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "image": "assets/images/Elevated_Cable_Rows.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Get a platform of some sort (it can be an aerobics or calf raise platform) that is around 4-6 inches in height.",
+      "Place it on the seat of the cable row machine.",
+      "Sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked."
+    ]
+  },
+  {
+    "id": "Seated_One-arm_Cable_Pulley_Rows",
+    "name": "Seated Cable Row (One-Arm)",
+    "category": "Back",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "middle back"
+    ],
+    "image": "assets/images/Seated_One-arm_Cable_Pulley_Rows.jpg",
+    "met": 3.5,
+    "instructions": [
+      "To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+      "Lean over as you keep the natural alignment of your back and grab the single handle attachment with your left arm using a palms-down grip.",
+      "With your arm extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lat as you hold the bar in front of you. The right arm can be kept by the waist. This is the starting position of the exercise."
+    ]
+  },
+  {
+    "id": "Straight-Arm_Pulldown",
+    "name": "Straight-Arm Pulldown",
+    "category": "Back",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "image": "assets/images/Straight-Arm_Pulldown.jpg",
+    "met": 3.5,
+    "instructions": [
+      "You will start by grabbing the wide bar from the top pulley of a pulldown machine and using a wider than shoulder-width pronated (palms down) grip. Step backwards two feet or so.",
+      "Bend your torso forward at the waist by around 30-degrees with your arms fully extended in front of you and a slight bend at the elbows. If your arms are not fully extended then you need to step a bit more backwards until they are. Once your arms are fully extended and your torso is slightly bent at the waist, tighten the lats and then you are ready to begin.",
+      "While keeping the arms straight, pull the bar down by contracting the lats until your hands are next to the side of the thighs. Breathe out as you perform this step."
+    ]
+  },
+  {
+    "id": "Barbell_Curl",
+    "name": "Barbell Curl",
+    "category": "Biceps",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "image": "assets/images/Barbell_Curl.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Stand up with your torso upright while holding a barbell at a shoulder-width grip. The palm of your hands should be facing forward and the elbows should be close to the torso. This will be your starting position.",
+      "While holding the upper arms stationary, curl the weights forward while contracting the biceps as you breathe out. Tip: Only the forearms should move.",
+      "Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second and squeeze the biceps hard."
+    ]
+  },
+  {
+    "id": "Standing_Biceps_Cable_Curl",
+    "name": "Cable Bicep Curl (Bar)",
+    "category": "Biceps",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "image": "assets/images/Standing_Biceps_Cable_Curl.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Stand up with your torso upright while holding a cable curl bar that is attached to a low pulley. Grab the cable bar at shoulder width and keep the elbows close to the torso. The palm of your hands should be facing up (supinated grip). This will be your starting position.",
+      "While holding the upper arms stationary, curl the weights while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second as you squeeze the muscle.",
+      "Slowly begin to bring the curl bar back to starting position as your breathe in."
+    ]
+  },
+  {
+    "id": "Standing_One-Arm_Cable_Curl",
+    "name": "Cable Bicep Curl (Cable)",
+    "category": "Biceps",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "image": "assets/images/Standing_One-Arm_Cable_Curl.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Start out by grabbing single handle next to the low pulley machine. Make sure you are far enough from the machine so that your arm is supporting the weight.",
+      "Make sure that your upper arm is stationary, perpendicular to the floor with elbows in and palms facing forward. Your non lifting arm should be grabbing your waist. This will allow you to keep your balance.",
+      "Slowly begin to curl the single handle upwards while keeping the upper arm stationary until your forearm touches your bicep while exhaling. Tip: Only the forearm should move."
+    ]
+  },
+  {
+    "id": "Concentration_Curls",
+    "name": "Concentration Curl",
+    "category": "Biceps",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "image": "assets/images/Concentration_Curls.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Sit down on a flat bench with one dumbbell in front of you between your legs. Your legs should be spread with your knees bent and feet on the floor.",
+      "Use your right arm to pick the dumbbell up. Place the back of your right upper arm on the top of your inner right thigh. Rotate the palm of your hand until it is facing forward away from your thigh. Tip: Your arm should be extended and the dumbbell should be above the floor. This will be your starting position.",
+      "While holding the upper arm stationary, curl the weights forward while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level. Tip: At the top of the movement make sure that the little finger of your arm is higher than your thumb. This guarantees a good contraction. Hold the contracted position for a second as you squeeze the biceps."
+    ]
+  },
+  {
+    "id": "Dumbbell_Bicep_Curl",
+    "name": "Dumbbell Bicep Curl (Both Hands)",
+    "category": "Biceps",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "image": "assets/images/Dumbbell_Bicep_Curl.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Stand up straight with a dumbbell in each hand at arm's length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.",
+      "Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps.",
+      "Then, inhale and slowly begin to lower the dumbbells back to the starting position."
+    ]
+  },
+  {
+    "id": "Hammer_Curls",
+    "name": "Hammer Curls",
+    "category": "Biceps",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "image": "assets/images/Hammer_Curls.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.",
+      "The palms of the hands should be facing your torso. This will be your starting position.",
+      "Now, while holding your upper arm stationary, exhale and curl the weight forward while contracting the biceps. Continue to raise the weight until the biceps are fully contracted and the dumbbell is at shoulder level. Hold the contracted position for a brief moment as you squeeze the biceps. Tip: Focus on keeping the elbow stationary and only moving your forearm."
+    ]
+  },
+  {
+    "id": "Two-Arm_Dumbbell_Preacher_Curl",
+    "name": "Preacher Curl (Dumbbell)",
+    "category": "Biceps",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "image": "assets/images/Two-Arm_Dumbbell_Preacher_Curl.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Grab a dumbbell with each arm and place the upper arms on top of the preacher bench or the incline bench. The dumbbell should be held at shoulder length. This will be your starting position.",
+      "As you breathe in, slowly lower the dumbbells until your upper arm is extended and the biceps is fully stretched.",
+      "As you exhale, use the biceps to curl the weights up until your biceps is fully contracted and the dumbbells are at shoulder height."
+    ]
+  },
+  {
+    "id": "Machine_Preacher_Curls",
+    "name": "Preacher Curl (Machine)",
+    "category": "Biceps",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "image": "assets/images/Machine_Preacher_Curls.jpg",
+    "met": 3.5,
+    "instructions": [
+      "Sit down on the Preacher Curl Machine and select the weight.",
+      "Place the back of your upper arms (your triceps) on the preacher pad provided and grab the handles using an underhand grip (palms facing up). Tip: Make sure that when you place the arms on the pad you keep the elbows in. This will be your starting position.",
+      "Now lift the handles as you exhale and you contract the biceps. At the top of the position make sure that you hold the contraction for a second. Tip: Only the forearms should move. The upper arms should remain stationary and on the pad at all times."
+    ]
+  },
+  {
     "id": "Rope_Jumping",
     "name": "Jump Rope",
     "category": "Cardio",
@@ -171,6 +347,38 @@
       "Lie back on a flat bench. Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
       "From the starting position, breathe in and begin coming down slowly until the bar touches your middle chest.",
       "After a brief pause, push the bar back to the starting position as you breathe out. Focus on pushing the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position at the top of the motion, hold for a second and then start coming down slowly again. Tip: Ideally, lowering the weight should take about twice as long as raising it."
+    ]
+  },
+  {
+    "id": "Cable_Crossover",
+    "name": "Cable Fly (High-to-Low)",
+    "category": "Chest",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "image": "assets/images/Cable_Crossover.jpg",
+    "met": 3.5,
+    "instructions": [
+      "To get yourself into the starting position, place the pulleys on a high position (above your head), select the resistance to be used and hold the pulleys in each hand.",
+      "Step forward in front of an imaginary straight line between both pulleys while pulling your arms together in front of you. Your torso should have a small forward bend from the waist. This will be your starting position.",
+      "With a slight bend on your elbows in order to prevent stress at the biceps tendon, extend your arms to the side (straight out at both sides) in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms and torso should remain stationary; the movement should only occur at the shoulder joint."
+    ]
+  },
+  {
+    "id": "Low_Cable_Crossover",
+    "name": "Cable Fly (Low-to-High)",
+    "category": "Chest",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "image": "assets/images/Low_Cable_Crossover.jpg",
+    "met": 3.5,
+    "instructions": [
+      "To move into the starting position, place the pulleys at the low position, select the resistance to be used and grasp a handle in each hand.",
+      "Step forward, gaining tension in the pulleys. Your palms should be facing forward, hands below the waist, and your arms straight. This will be your starting position.",
+      "With a slight bend in your arms, draw your hands upward and toward the midline of your body. Your hands should come together in front of your chest, palms facing up."
     ]
   },
   {
@@ -472,6 +680,22 @@
     ]
   },
   {
+    "id": "Cable_Seated_Lateral_Raise",
+    "name": "Cable Lateral Raise",
+    "category": "Shoulders",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "image": "assets/images/Cable_Seated_Lateral_Raise.jpg",
+    "met": 3.0,
+    "instructions": [
+      "Stand in the middle of two low pulleys that are opposite to each other and place a flat bench right behind you (in perpendicular fashion to you; the narrow edge of the bench should be the one behind you). Select the weight to be used on each pulley.",
+      "Now sit at the edge of the flat bench behind you with your feet placed in front of your knees.",
+      "Bend forward while keeping your back flat and rest your torso on the thighs."
+    ]
+  },
+  {
     "id": "Side_Lateral_Raise",
     "name": "Dumbbell Lateral Raise",
     "category": "Shoulders",
@@ -499,6 +723,38 @@
     "met": 3.0,
     "instructions": [
       "Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."
+    ]
+  },
+  {
+    "id": "Dips_-_Triceps_Version",
+    "name": "Triceps Dips",
+    "category": "Triceps",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "image": "assets/images/Dips_-_Triceps_Version.jpg",
+    "met": 6.0,
+    "instructions": [
+      "To get into the starting position, hold your body at arm's length with your arms nearly locked above the bars.",
+      "Now, inhale and slowly lower yourself downward. Your torso should remain upright and your elbows should stay close to your body. This helps to better focus on tricep involvement. Lower yourself until there is a 90 degree angle formed between the upper arm and forearm.",
+      "Then, exhale and push your torso back up using your triceps to bring your body back to the starting position."
+    ]
+  },
+  {
+    "id": "Triceps_Pushdown",
+    "name": "Triceps Pushdown",
+    "category": "Triceps",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "image": "assets/images/Triceps_Pushdown.jpg",
+    "met": 3.0,
+    "instructions": [
+      "Attach a straight or angled bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.",
+      "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. This is your starting position.",
+      "Using the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement."
     ]
   }
 ]

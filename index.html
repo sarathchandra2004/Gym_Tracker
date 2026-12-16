@@ -8,13 +8,42 @@
 <meta name="theme-color" content="#14181f" />
 <link rel="apple-touch-icon" href="assets/icon-192.png" />
 <link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 <body>
 
 <header class="topbar">
   <h1>🏋️ Gym Tracker</h1>
-  <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙️</button>
+  <div class="header-actions">
+    <button id="statsBtn" class="icon-btn" aria-label="Stats">📊</button>
+    <button id="timerBtn" class="icon-btn" aria-label="Rest timer">⏱️</button>
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙️</button>
+  </div>
 </header>
+
+<section class="body-map">
+  <div class="body-map-card">
+    <div class="body-map-header">
+      <span class="body-map-title">Today's Muscles</span>
+      <div class="body-view-toggle">
+        <button id="bodyViewFrontBtn" class="body-view-btn active">Front</button>
+        <button id="bodyViewBackBtn" class="body-view-btn">Back</button>
+      </div>
+    </div>
+    <div class="body-map-figure">
+      <div id="bodyMapCanvas"></div>
+      <div id="bodyMapFallback" class="hidden"></div>
+    </div>
+    <p class="body-map-counter"><span id="bodyMapCount">0</span> of <span id="bodyMapTotal">22</span> muscles worked today</p>
+  </div>
+</section>
 
 <main>
   <section class="day-nav">
@@ -31,6 +60,10 @@
   </section>
 
   <button id="addExerciseBtn" class="primary-btn">+ Add Exercise</button>
+  <div class="toggle-row">
+    <button id="startRoutineBtn" class="secondary-btn">📋 Start Routine</button>
+    <button id="planTodayBtn" class="secondary-btn">🎯 Plan Today</button>
+  </div>
 
   <section class="history">
     <h2>Recent Days</h2>
@@ -49,6 +82,7 @@
       </div>
     </div>
     <input id="searchInput" type="search" placeholder="Search exercises..." class="search-input" />
+    <p id="pickerFocusBanner" class="hint picker-focus-banner hidden"></p>
     <div id="categoryTabs" class="category-tabs"></div>
     <div id="exerciseGrid" class="exercise-grid"></div>
   </div>
@@ -95,6 +129,11 @@
       <label>Image URL (optional)</label>
       <input id="formImage" type="text" placeholder="https://... or leave blank" />
     </div>
+    <div class="field-row">
+      <label>Muscle subgroup (optional)</label>
+      <input id="formSubgroup" type="text" list="subgroupOptions" placeholder="e.g. upper chest" />
+      <datalist id="subgroupOptions"></datalist>
+    </div>
     <p class="hint">MET (Metabolic Equivalent) drives the calorie estimate — higher means more intense. 3-4 for light machine/isolation work, 5-6 for compound lifts, 8+ for vigorous bodyweight/cardio moves.</p>
     <button id="saveExerciseForm" class="primary-btn">Save Exercise</button>
   </div>
@@ -108,6 +147,8 @@
       <button id="closeEntry" class="icon-btn">✕</button>
     </div>
     <img id="entryImage" class="entry-image" alt="" />
+    <p id="entryTargetHint" class="hint hidden"></p>
+    <p id="entryPrefillHint" class="hint hidden"></p>
     <div class="field-row">
       <label>Number of sets</label>
       <input id="entrySetsCount" type="number" min="1" max="20" value="3" />
@@ -138,9 +179,129 @@
     </div>
     <p class="hint">Used to estimate calories burned (MET formula). Update any time your weight changes.</p>
     <button id="saveSettings" class="primary-btn">Save</button>
+
+    <div class="field-row">
+      <label>Theme</label>
+      <div class="toggle-row">
+        <button id="themeDark" class="toggle-btn">🌙 Dark</button>
+        <button id="themeLight" class="toggle-btn">☀️ Light</button>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label>Backup</label>
+      <div class="toggle-row">
+        <button id="exportDataBtn" class="toggle-btn">⬇ Export Data</button>
+        <button id="importDataBtn" class="toggle-btn">⬆ Import Data</button>
+      </div>
+      <input id="importFileInput" type="file" accept="application/json" class="hidden" />
+    </div>
+  </div>
+</div>
+
+<!-- Stats overlay -->
+<div id="statsOverlay" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>Stats</h2>
+      <button id="closeStats" class="icon-btn">✕</button>
+    </div>
+    <div id="streakLine" class="streak-line"></div>
+
+    <h3 class="stats-subhead">Last 10 weeks</h3>
+    <div id="heatmapGrid" class="heatmap-grid"></div>
+
+    <div class="toggle-row">
+      <button id="summaryWeekBtn" class="toggle-btn active">Week</button>
+      <button id="summaryMonthBtn" class="toggle-btn">Month</button>
+    </div>
+    <div id="summaryGrid" class="stats-grid"></div>
+
+    <h3 class="stats-subhead">Muscle Coverage</h3>
+    <div id="muscleCoverageGrid" class="muscle-coverage"></div>
+
+    <h3 class="stats-subhead">Progress</h3>
+    <select id="progressExerciseSelect" class="search-input"></select>
+    <div id="progressPr" class="progress-pr"></div>
+    <div id="progressChart" class="chart-svg"></div>
+  </div>
+</div>
+
+<!-- Rest timer overlay -->
+<div id="timerOverlay" class="overlay hidden">
+  <div class="sheet small">
+    <div class="sheet-header">
+      <h2>Rest Timer</h2>
+      <button id="closeTimer" class="icon-btn">✕</button>
+    </div>
+    <div id="timerDisplay" class="timer-display">01:00</div>
+    <div class="toggle-row">
+      <button class="toggle-btn timer-preset" data-secs="30">30s</button>
+      <button class="toggle-btn timer-preset" data-secs="60">60s</button>
+      <button class="toggle-btn timer-preset" data-secs="90">90s</button>
+      <button class="toggle-btn timer-preset" data-secs="120">120s</button>
+    </div>
+    <div class="field-row">
+      <label>Custom seconds</label>
+      <input id="timerCustomSecs" type="number" min="5" max="600" />
+    </div>
+    <div class="toggle-row">
+      <button id="timerStart" class="primary-btn">Start</button>
+      <button id="timerReset" class="toggle-btn">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- Routines list overlay -->
+<div id="routinesOverlay" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>Routines</h2>
+      <button id="closeRoutines" class="icon-btn">✕</button>
+    </div>
+    <div class="toggle-row">
+      <button id="addNewRoutineBtn" class="primary-btn">+ New Routine</button>
+      <button id="suggestRoutineBtn" class="secondary-btn">✨ Suggest</button>
+    </div>
+    <div id="routinesList" class="manage-list"></div>
+  </div>
+</div>
+
+<!-- Routine create/edit overlay -->
+<div id="routineFormOverlay" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2 id="routineFormTitle">New Routine</h2>
+      <button id="closeRoutineForm" class="icon-btn">✕</button>
+    </div>
+    <input type="hidden" id="formRoutineId" />
+    <div class="field-row">
+      <label>Name</label>
+      <input id="formRoutineName" type="text" placeholder="e.g. Push Day" />
+    </div>
+    <p id="routineFormHint" class="hint hidden"></p>
+    <div id="routineExerciseChecklist" class="routine-checklist"></div>
+    <div class="toggle-row">
+      <button id="startRoutineNowBtn" class="secondary-btn">▶ Start Now</button>
+      <button id="saveRoutineForm" class="primary-btn">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Plan Today overlay -->
+<div id="planTodayOverlay" class="overlay hidden">
+  <div class="sheet small">
+    <div class="sheet-header">
+      <h2>Plan Today</h2>
+      <button id="closePlanToday" class="icon-btn">✕</button>
+    </div>
+    <p class="hint">Pick what you feel like training — we'll filter the exercise list to match.</p>
+    <div id="planTodayChips" class="chip-select-row"></div>
+    <button id="planTodaySuggestBtn" class="primary-btn">Suggest Exercises</button>
   </div>
 </div>
 
 <script src="app.js"></script>
+<script type="module" src="bodymap3d.js"></script>
 </body>
 </html>

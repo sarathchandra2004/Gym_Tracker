@@ -8,6 +8,14 @@
 <meta name="theme-color" content="#14181f" />
 <link rel="apple-touch-icon" href="assets/icon-192.png" />
 <link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -44,6 +52,7 @@
         <div id="bodyMapCanvas"></div>
       </div>
       <div class="bm-legend"><span class="bm-legend-dot" aria-hidden="true"></span> Worked today</div>
+      <p class="bm-model-credit">Anatomy model: BodyParts3D / Z-Anatomy via Écorché — CC BY-SA 4.0</p>
     </div>
 
     <div class="bm-card bm-muscles-card">
@@ -309,7 +318,7 @@
   </div>
 </div>
 
-<script src="bodymap.js"></script>
-<script src="app.js"></script>
+<script type="module" src="bodymap.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>

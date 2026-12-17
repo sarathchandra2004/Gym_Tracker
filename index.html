@@ -8,14 +8,6 @@
 <meta name="theme-color" content="#14181f" />
 <link rel="apple-touch-icon" href="assets/icon-192.png" />
 <link rel="stylesheet" href="style.css" />
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
-  }
-}
-</script>
 </head>
 <body>
 
@@ -28,20 +20,36 @@
   </div>
 </header>
 
-<section class="body-map">
-  <div class="body-map-card">
-    <div class="body-map-header">
-      <span class="body-map-title">Today's Muscles</span>
-      <div class="body-view-toggle">
-        <button id="bodyViewFrontBtn" class="body-view-btn active">Front</button>
-        <button id="bodyViewBackBtn" class="body-view-btn">Back</button>
+<section class="body-map" aria-labelledby="bodyMapTitle">
+  <div class="bm-card bm-overview-card">
+    <div class="bm-overview-top">
+      <div>
+        <h2 id="bodyMapTitle" class="bm-title">Today's Muscles</h2>
+        <p class="bm-subtitle">Track the muscle groups you worked today</p>
       </div>
+      <p class="bm-progress-stat"><span id="bodyMapCount">0</span> of <span id="bodyMapTotal">22</span> muscles worked</p>
     </div>
-    <div class="body-map-figure">
-      <div id="bodyMapCanvas"></div>
-      <div id="bodyMapFallback" class="hidden"></div>
+    <div class="bm-progress-track" role="progressbar" aria-labelledby="bodyMapTitle" aria-valuemin="0" aria-valuemax="22" id="bodyMapProgressTrack">
+      <div id="bodyMapProgressFill" class="bm-progress-fill"></div>
     </div>
-    <p class="body-map-counter"><span id="bodyMapCount">0</span> of <span id="bodyMapTotal">22</span> muscles worked today</p>
+  </div>
+
+  <div class="bm-grid">
+    <div class="bm-card bm-anatomy-card">
+      <div class="body-view-toggle" role="tablist" aria-label="Anatomy view">
+        <button id="bodyViewFrontBtn" class="body-view-btn active" role="tab" aria-selected="true">Front</button>
+        <button id="bodyViewBackBtn" class="body-view-btn" role="tab" aria-selected="false">Back</button>
+      </div>
+      <div class="body-map-figure">
+        <div id="bodyMapCanvas"></div>
+      </div>
+      <div class="bm-legend"><span class="bm-legend-dot" aria-hidden="true"></span> Worked today</div>
+    </div>
+
+    <div class="bm-card bm-muscles-card">
+      <h3 class="bm-card-title">Muscle groups</h3>
+      <div id="muscleGroupsList" class="bm-muscle-groups"></div>
+    </div>
   </div>
 </section>
 
@@ -301,7 +309,7 @@
   </div>
 </div>
 
+<script src="bodymap.js"></script>
 <script src="app.js"></script>
-<script type="module" src="bodymap3d.js"></script>
 </body>
 </html>

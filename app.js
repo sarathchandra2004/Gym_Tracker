@@ -30,6 +30,8 @@ const PLAN_TODAY_OPTIONS = ["Chest", "Triceps", "Biceps", "Shoulders", "Back", "
 let planTodaySelected = new Set();
 let pickerFocusIds = null;
 let pickerFocusLabel = "";
+let expandedMuscleCategory = null;
+let lastFlatCoverage = {};
 
 function todayStr() {
   const d = new Date();
@@ -339,33 +341,65 @@ function renderBodyMap() {
   const coverage = computeMuscleCoverage(1);
   const flat = {};
   Object.values(coverage).forEach((subs) => Object.assign(flat, subs));
+  lastFlatCoverage = flat;
   const trainedNow = new Set(Object.entries(flat).filter(([, v]) => v).map(([k]) => k));
   const newlyTrained = [...trainedNow].filter((k) => !lastTrainedSubgroups.has(k));
   lastTrainedSubgroups = trainedNow;
 
-  if (window.BodyMap3D && window.BodyMap3D.isReady()) {
-    window.BodyMap3D.updateMaterials(flat, newlyTrained);
-    document.getElementById("bodyMapFallback")?.classList.add("hidden");
-  } else {
-    renderBodyMapFallback(flat);
+  if (window.BodyMap && window.BodyMap.isReady()) {
+    window.BodyMap.updateMaterials(flat, newlyTrained);
   }
+
+  const total = Object.values(MUSCLE_SUBGROUPS).flat().length;
   const countEl = document.getElementById("bodyMapCount");
   if (countEl) countEl.textContent = trainedNow.size;
+  const trackEl = document.getElementById("bodyMapProgressTrack");
+  if (trackEl) trackEl.setAttribute("aria-valuenow", trainedNow.size);
+  const fillEl = document.getElementById("bodyMapProgressFill");
+  if (fillEl) fillEl.style.width = `${total ? (trainedNow.size / total) * 100 : 0}%`;
+
+  renderMuscleGroupsCard(flat);
 }
 
-function renderBodyMapFallback(flat) {
-  const container = document.getElementById("bodyMapFallback");
+function openPickerForMuscle(sub) {
+  const ids = getMergedExercises()
+    .filter((ex) => ex.subgroup === sub)
+    .map((ex) => ex.id);
+  pickerFocusIds = ids.length ? new Set(ids) : null;
+  pickerFocusLabel = capitalize(sub);
+  activeCategory = "All";
+  renderCategoryTabs();
+  renderExerciseGrid();
+  show("pickerOverlay", true);
+}
+
+function renderMuscleGroupsCard(flat) {
+  const container = document.getElementById("muscleGroupsList");
   if (!container) return;
-  container.classList.remove("hidden");
+  const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
   container.innerHTML = Object.entries(MUSCLE_SUBGROUPS)
     .map(([cat, subs]) => {
+      const expanded = isDesktop || expandedMuscleCategory === cat;
+      const panelId = `bmPanel-${cat.replace(/\s+/g, "-")}`;
       const chips = subs
-        .map(
-          (sub) =>
-            `<span class="muscle-chip ${flat[sub] ? "trained" : ""}">${flat[sub] ? "✓ " : ""}${sub}</span>`
-        )
+        .map((sub) => {
+          const trained = !!flat[sub];
+          return `<button type="button" class="bm-chip ${trained ? "trained" : ""}" data-sub="${sub}" aria-pressed="${trained}">${
+            trained ? '<span class="bm-chip-check" aria-hidden="true">✓</span>' : ""
+          }${capitalize(sub)}</button>`;
+        })
         .join("");
-      return `<div class="muscle-cat-block"><div class="muscle-cat-label">${cat}</div><div class="muscle-chip-row">${chips}</div></div>`;
+      return `
+        <div class="bm-cat" data-cat="${cat}">
+          <button type="button" class="bm-cat-header" aria-expanded="${expanded}" aria-controls="${panelId}">
+            <span class="bm-cat-name">${cat}</span>
+            <span class="bm-cat-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="bm-cat-panel ${expanded ? "expanded" : ""}" id="${panelId}">
+            <div><div class="bm-chip-row">${chips}</div></div>
+          </div>
+        </div>`;
     })
     .join("");
 }
@@ -1128,8 +1162,13 @@ function show(id, visible) {
 
 // ---------- Init ----------
 async function init() {
-  const res = await fetch("exercises.json");
-  baseExercises = await res.json();
+  try {
+    const res = await fetch("exercises.json");
+    baseExercises = await res.json();
+  } catch (e) {
+    console.error("Failed to load exercises.json — continuing with an empty list", e);
+    baseExercises = [];
+  }
 
   renderCategoryTabs();
   renderExerciseGrid();
@@ -1138,10 +1177,29 @@ async function init() {
   renderBodyMap();
   const totalEl = document.getElementById("bodyMapTotal");
   if (totalEl) totalEl.textContent = Object.values(MUSCLE_SUBGROUPS).flat().length;
-  setTimeout(() => {
-    const canvas = document.getElementById("bodyMapCanvas");
-    if (canvas) window.BodyMap3D?.init(canvas);
-  }, 0);
+  const bodyMapCanvas = document.getElementById("bodyMapCanvas");
+  if (bodyMapCanvas) {
+    window.BodyMap?.init(bodyMapCanvas);
+    window.BodyMap?.setMuscleClickHandler(openPickerForMuscle);
+  }
+  renderBodyMap();
+
+  document.getElementById("muscleGroupsList").addEventListener("click", (e) => {
+    const header = e.target.closest(".bm-cat-header");
+    if (header) {
+      const cat = header.closest(".bm-cat").dataset.cat;
+      expandedMuscleCategory = expandedMuscleCategory === cat ? null : cat;
+      renderMuscleGroupsCard(lastFlatCoverage);
+      return;
+    }
+    const chip = e.target.closest(".bm-chip");
+    if (chip) openPickerForMuscle(chip.dataset.sub);
+  });
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => renderMuscleGroupsCard(lastFlatCoverage), 150);
+  });
 
   document.getElementById("prevDay").addEventListener("click", () => {
     currentDate = shiftDate(currentDate, -1);
@@ -1171,14 +1229,18 @@ async function init() {
   document.getElementById("searchInput").addEventListener("input", renderExerciseGrid);
 
   document.getElementById("bodyViewFrontBtn").addEventListener("click", () => {
-    window.BodyMap3D?.setFacing("front");
+    window.BodyMap?.setFacing("front");
     document.getElementById("bodyViewFrontBtn").classList.add("active");
+    document.getElementById("bodyViewFrontBtn").setAttribute("aria-selected", "true");
     document.getElementById("bodyViewBackBtn").classList.remove("active");
+    document.getElementById("bodyViewBackBtn").setAttribute("aria-selected", "false");
   });
   document.getElementById("bodyViewBackBtn").addEventListener("click", () => {
-    window.BodyMap3D?.setFacing("back");
+    window.BodyMap?.setFacing("back");
     document.getElementById("bodyViewBackBtn").classList.add("active");
+    document.getElementById("bodyViewBackBtn").setAttribute("aria-selected", "true");
     document.getElementById("bodyViewFrontBtn").classList.remove("active");
+    document.getElementById("bodyViewFrontBtn").setAttribute("aria-selected", "false");
   });
 
   document.getElementById("planTodayBtn").addEventListener("click", () => {

@@ -461,7 +461,7 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
   --bm-accent: #70D6B1;
   --bm-selected-text: #10251D;
   --bm-skin: #C3CAD4;
-  --bm-muscle-rest: #99A2B0;
+  --bm-muscle-rest: #9DA5AF;
   --bm-line: rgba(10, 12, 16, 0.3);
   --bm-radius: 18px;
   --bm-radius-sm: 12px;
@@ -475,7 +475,8 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
   .bm-cat-panel,
   .bm-cat-chevron {
     transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease,
-      width 250ms ease, transform 200ms ease, grid-template-rows 220ms ease, opacity 200ms ease;
+      width 250ms ease, transform 200ms ease, grid-template-rows 220ms ease, opacity 200ms ease,
+      box-shadow 200ms ease;
   }
 }
 
@@ -561,7 +562,8 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
   border-radius: 17px;
   cursor: pointer;
 }
-.body-view-btn:hover { color: var(--bm-text); }
+.body-view-btn:hover { color: var(--bm-text); background: rgba(245, 247, 250, 0.06); }
+.body-view-btn.active:hover { background: var(--bm-accent); }
 .body-view-btn.active { background: var(--bm-accent); color: var(--bm-selected-text); }
 .body-view-btn:focus-visible,
 .bm-chip:focus-visible,
@@ -583,15 +585,15 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
   display: block;
   position: relative;
   width: 100%;
-  max-width: 280px;
+  max-width: 300px;
   aspect-ratio: 0.52;
   margin: 0 auto;
   border-radius: var(--bm-radius-sm);
   overflow: hidden;
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4));
 }
 @media (min-width: 1024px) {
-  #bodyMapCanvas { max-width: 340px; }
+  #bodyMapCanvas { max-width: 390px; }
 }
 
 .bm-3d-fallback {
@@ -681,11 +683,17 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
   cursor: pointer;
   white-space: nowrap;
 }
-.bm-chip:hover { border-color: var(--bm-accent); color: var(--bm-text); }
+.bm-chip:hover {
+  border-color: var(--bm-accent);
+  color: var(--bm-text);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
 .bm-chip.trained {
   background: var(--bm-accent);
   color: var(--bm-selected-text);
   border-color: var(--bm-accent);
+  box-shadow: 0 2px 10px rgba(112, 214, 177, 0.28);
 }
 .bm-chip .bm-chip-check { font-weight: 700; }
 

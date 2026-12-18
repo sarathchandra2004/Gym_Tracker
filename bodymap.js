@@ -23,6 +23,16 @@
  * upper/lower split, so "upper abs" and "lower abs" both drive the same
  * mesh (documented rather than invented geometry, same honesty standard as
  * the rest of this mapping).
+ *
+ * Head: "Écorché" literally means "flayed" — this asset has skeleton +
+ * muscle only, no skin layer anywhere, including the face. Leaving the real
+ * facial-muscle meshes (orbicularis oculi, masseter, etc.) visible reads as
+ * a dissection, not a fitness figure, and the skull bones they sit on are
+ * already culled by the general skeleton hide, leaving a gap. So the real
+ * facial muscles + eye tissue are hidden (FACE_HIDE_STEMS below) and
+ * replaced with one plain ellipsoid sized from the hidden skull bones'
+ * bounding box — a smooth, featureless head cap, not a geometry edit to
+ * the source model.
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -66,6 +76,62 @@ const DEEP_EXCEPTIONS = new Set(["vastus intermedius", "gluteus minimus", "short
 // (compared case-insensitively below — source mesh names mix capitalization
 // depending on where in the string "Left"/"Right" was embedded)
 
+// Real facial-expression/mastication muscles — hidden in favor of the
+// smooth head cap (see file header). All "superficial muscles" layer, so
+// not already caught by the deep-muscle cull.
+const FACE_HIDE_STEMS = new Set(
+  [
+    "frontalis",
+    "orbicularis oris",
+    "orbital part of orbicularis oculi",
+    "palpebral part of orbicularis oculi",
+    "zygomaticus major",
+    "zygomaticus minor",
+    "risorius",
+    "depressor anguli oris",
+    "depressor labii inferioris",
+    "levator labii superioris",
+    "corrugator supercilii",
+    "procerus",
+    "nasalis",
+    "mentalis",
+    "superficial part of masseter",
+    "temporalis",
+  ].map((s) => s.toLowerCase())
+);
+
+// Skull bones (always hidden via the general "skeleton" layer cull) whose
+// combined bounding box sizes and places the head cap.
+const SKULL_STEMS = new Set(
+  [
+    "frontal bone",
+    "occipital bone",
+    "sphenoid bone",
+    "ethmoid",
+    "vomer",
+    "parietal bone",
+    "temporal bone",
+    "zygomatic bone",
+    "maxilla",
+    "palatine bone",
+    "lacrimal bone",
+    "nasal bone",
+    "inferior nasal concha",
+    "mandible",
+  ].map((s) => s.toLowerCase())
+);
+
+// Deterministic per-mesh lightness offset so adjacent muscles read as
+// distinct masses instead of one flat painted surface.
+function hashStem(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
+function jitterFor(stemLower) {
+  return ((hashStem(stemLower) % 1000) / 1000) * 0.07 - 0.035; // +/-3.5% lightness
+}
+
 // stem -> array of subgroups (almost always length 1; "rectus abdominis" is
 // the one mesh shared by both "upper abs" and "lower abs" — see file header).
 const STEM_TO_SUBGROUPS = {};
@@ -95,13 +161,14 @@ let ready = false;
 let loopRunning = false;
 let onMuscleClick = null;
 
-let restColor = new THREE.Color("#99A2B0");
+let restColor = new THREE.Color("#9DA5AF");
 let accentColor = new THREE.Color("#70D6B1");
 
 const clickableMeshes = [];
 const popTweens = new Map(); // material -> { start }
 const pending = { flat: null, newlyTrained: null, facing: "front" };
 let facingTargetAngle = 0;
+let hoveredMesh = null;
 let modelCenter = new THREE.Vector3();
 let modelSize = new THREE.Vector3(1, 2, 1);
 
@@ -142,12 +209,30 @@ function computeVisibleBounds(root) {
   return box;
 }
 
+function computeBoundsForList(meshes) {
+  const box = new THREE.Box3();
+  const tmp = new THREE.Box3();
+  let any = false;
+  meshes.forEach((obj) => {
+    if (!obj.geometry) return;
+    obj.geometry.computeBoundingBox();
+    tmp.copy(obj.geometry.boundingBox).applyMatrix4(obj.matrixWorld);
+    if (!any) {
+      box.copy(tmp);
+      any = true;
+    } else {
+      box.union(tmp);
+    }
+  });
+  return any ? box : null;
+}
+
 function frameCamera() {
   if (!camera || !container) return;
   const w = container.clientWidth || 300;
   const h = container.clientHeight || 500;
   const aspect = w / h || 0.5;
-  const margin = 1.1;
+  const margin = 1.04;
   let halfHeight = (modelSize.y / 2) * margin;
   let halfWidth = halfHeight * aspect;
   const neededHalfWidth = (modelSize.x / 2) * margin;
@@ -221,6 +306,10 @@ function applyMaterialsNow(flat, newlyTrainedKeys) {
     const trained = subs.some((sub) => !!flat[sub]);
     const mat = mesh.material;
     mat.color.copy(trained ? accentColor : restColor);
+    mat.color.offsetHSL(0, 0, mesh.userData.colorJitter || 0);
+    mesh.userData.trained = trained;
+    mesh.userData.baseColor = mat.color.clone();
+    if (mesh === hoveredMesh) applyHoverTint(mesh);
     if (trained && subs.some((sub) => newlySet.has(sub))) {
       mat.emissive.copy(accentColor);
       mat.emissiveIntensity = 0.8;
@@ -233,6 +322,53 @@ function applyMaterialsNow(flat, newlyTrainedKeys) {
   });
   if (animated) ensureLoop();
   renderOnce();
+}
+
+// Lift the mesh's color toward white AND add a self-lit emissive glow, so a
+// hovered muscle reads as unmistakably "lit" regardless of its base color.
+// Skipped for a material mid pop-tween (tick() owns emissive there) so the
+// two effects never fight; outside of an active tween emissiveIntensity is
+// always 0 (see applyMaterialsNow), so hover is free to claim it.
+function applyHoverTint(mesh) {
+  const base = mesh.userData.baseColor;
+  if (!base) return;
+  const lift = mesh.userData.trained ? 0.14 : 0.22;
+  mesh.material.color.copy(base).offsetHSL(0, 0, lift);
+  if (!popTweens.has(mesh.material)) {
+    mesh.material.emissive.copy(accentColor);
+    mesh.material.emissiveIntensity = mesh.userData.trained ? 0.25 : 0.45;
+  }
+}
+
+function clearHoverTint(mesh) {
+  const base = mesh.userData.baseColor;
+  if (base) mesh.material.color.copy(base);
+  if (!popTweens.has(mesh.material)) {
+    mesh.material.emissive.set(0x000000);
+    mesh.material.emissiveIntensity = 0;
+  }
+}
+
+function setHovered(mesh) {
+  if (mesh === hoveredMesh) return;
+  if (hoveredMesh) clearHoverTint(hoveredMesh);
+  hoveredMesh = mesh;
+  if (hoveredMesh) applyHoverTint(hoveredMesh);
+  renderOnce();
+}
+
+function onPointerMove(e) {
+  if (!ready) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointerNdc, camera);
+  const hits = raycaster.intersectObjects(clickableMeshes, false);
+  setHovered(hits.length ? hits[0].object : null);
+}
+
+function onPointerLeaveCanvas() {
+  setHovered(null);
 }
 
 function onPointerClick(e) {
@@ -256,29 +392,44 @@ function onModelLoaded(gltf) {
   scene.add(pivotGroup);
   pivotGroup.add(inner);
 
+  const skullMeshes = [];
+
   inner.traverse((obj) => {
     if (!obj.isMesh) return;
     const data = obj.userData || {};
     const layer = data.layer;
+    const tissue = data.tissue;
     const name = data.name || obj.name;
+    const stemLower = stemOf(name).toLowerCase();
+
+    if (SKULL_STEMS.has(stemLower)) skullMeshes.push(obj);
+
     if (layer === "skeleton") {
       obj.visible = false;
       return;
     }
-    const stem = stemOf(name);
-    const subgroups = STEM_TO_SUBGROUPS[stem.toLowerCase()];
-    if (layer === "deep muscles" && !DEEP_EXCEPTIONS.has(stem.toLowerCase())) {
+    if (tissue === "eye" || FACE_HIDE_STEMS.has(stemLower)) {
       obj.visible = false;
       return;
     }
+    const subgroups = STEM_TO_SUBGROUPS[stemLower];
+    if (layer === "deep muscles" && !DEEP_EXCEPTIONS.has(stemLower)) {
+      obj.visible = false;
+      return;
+    }
+    const jitter = jitterFor(stemLower);
     const mat = new THREE.MeshStandardMaterial({
       color: restColor.clone(),
-      roughness: 0.55,
+      roughness: 0.52 + jitter * 0.4,
       metalness: 0.05,
     });
+    mat.color.offsetHSL(0, 0, jitter);
     obj.material = mat;
     if (subgroups) {
       obj.userData.subgroups = subgroups;
+      obj.userData.colorJitter = jitter;
+      obj.userData.trained = false;
+      obj.userData.baseColor = mat.color.clone();
       clickableMeshes.push(obj);
     }
   });
@@ -287,6 +438,25 @@ function onModelLoaded(gltf) {
   // right after load it's still identity, which silently drops the model's
   // root scale (glTF units -> meters) and produces a wildly oversized box.
   inner.updateMatrixWorld(true);
+
+  const skullBox = computeBoundsForList(skullMeshes);
+  if (skullBox) {
+    const headCenter = skullBox.getCenter(new THREE.Vector3());
+    const headSize = skullBox.getSize(new THREE.Vector3());
+    const margin = 1.12;
+    const dropExtra = headSize.y * 0.18; // stretch the chin down to meet the neck with no gap
+    const headMat = new THREE.MeshStandardMaterial({
+      color: restColor.clone(),
+      roughness: 0.58,
+      metalness: 0.04,
+    });
+    const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.5, 40, 32), headMat);
+    headMesh.scale.set(headSize.x * margin, headSize.y * margin + dropExtra, headSize.z * margin);
+    headMesh.position.set(headCenter.x, headCenter.y - dropExtra * 0.4, headCenter.z);
+    inner.add(headMesh);
+    inner.updateMatrixWorld(true); // re-sync so the new head mesh is included below
+  }
+
   const box = computeVisibleBounds(inner);
   const center = box.getCenter(new THREE.Vector3());
   inner.position.set(-center.x, 0, -center.z);
@@ -334,18 +504,22 @@ function init(el) {
   container.innerHTML = "";
   container.appendChild(renderer.domElement);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-  const key = new THREE.DirectionalLight(0xffffff, 1.1);
-  key.position.set(1.2, 2.4, 2.5);
+  // Studio three-point setup. Camera sits on +Z looking at the origin, so
+  // world +X reads as screen-right — key light goes on -X for "upper-left".
+  scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+  const key = new THREE.DirectionalLight(0xffffff, 1.05);
+  key.position.set(-1.3, 2.4, 2.4);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.4);
-  fill.position.set(-1.6, 0.6, -1.4);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.42);
+  fill.position.set(1.6, 0.8, -1.0);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.3);
-  rim.position.set(0, 1.5, -2.4);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.35);
+  rim.position.set(0, 1.6, -2.4);
   scene.add(rim);
 
   renderer.domElement.addEventListener("click", onPointerClick);
+  renderer.domElement.addEventListener("pointermove", onPointerMove);
+  renderer.domElement.addEventListener("pointerleave", onPointerLeaveCanvas);
 
   if (typeof ResizeObserver !== "undefined") {
     new ResizeObserver(() => resize()).observe(container);
@@ -380,6 +554,7 @@ function updateMaterials(flat, newlyTrainedKeys) {
 function setFacing(dir) {
   pending.facing = dir;
   if (!ready) return;
+  setHovered(null); // rotating flips which muscles are under the pointer
   facingTargetAngle = dir === "back" ? Math.PI : 0;
   ensureLoop();
 }

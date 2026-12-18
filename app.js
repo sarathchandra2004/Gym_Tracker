@@ -942,6 +942,12 @@ function setTheme(theme) {
 function updateThemeButtons() {
   document.getElementById("themeDark").classList.toggle("active", state.settings.theme === "dark");
   document.getElementById("themeLight").classList.toggle("active", state.settings.theme === "light");
+  // Icon shows the mode a tap switches TO, not the current one.
+  document.getElementById("themeToggleBtn").textContent = state.settings.theme === "dark" ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  setTheme(state.settings.theme === "dark" ? "light" : "dark");
 }
 
 // ---------- Export / Import ----------
@@ -1289,6 +1295,8 @@ async function init() {
   document.getElementById("saveSettings").addEventListener("click", saveSettings);
   document.getElementById("themeDark").addEventListener("click", () => setTheme("dark"));
   document.getElementById("themeLight").addEventListener("click", () => setTheme("light"));
+  document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+  updateThemeButtons();
   document.getElementById("exportDataBtn").addEventListener("click", exportData);
   document.getElementById("importDataBtn").addEventListener("click", () => {
     document.getElementById("importFileInput").click();

@@ -73,6 +73,10 @@
     <button id="nextDay" class="icon-btn">›</button>
   </section>
 
+  <section class="day-note-section">
+    <textarea id="dayNoteInput" class="day-note-input" rows="2" placeholder="Add a note for today (how you felt, soreness...)"></textarea>
+  </section>
+
   <section id="logList" class="log-list">
     <p class="empty-state">No exercises logged yet. Tap "+ Add Exercise" to start.</p>
   </section>
@@ -167,6 +171,7 @@
     <img id="entryImage" class="entry-image" alt="" />
     <p id="entryTargetHint" class="hint hidden"></p>
     <p id="entryPrefillHint" class="hint hidden"></p>
+    <div id="entryHistoryMilestones" class="entry-history hidden"></div>
     <div class="field-row">
       <label>Number of sets</label>
       <input id="entrySetsCount" type="number" min="1" max="20" value="3" />
@@ -235,6 +240,9 @@
     </div>
     <div id="summaryGrid" class="stats-grid"></div>
 
+    <h3 class="stats-subhead">Volume Trend</h3>
+    <div id="volumeChart" class="chart-svg"></div>
+
     <h3 class="stats-subhead">Muscle Coverage</h3>
     <div id="muscleCoverageGrid" class="muscle-coverage"></div>
 
@@ -242,6 +250,10 @@
     <select id="progressExerciseSelect" class="search-input"></select>
     <div id="progressPr" class="progress-pr"></div>
     <div id="progressChart" class="chart-svg"></div>
+
+    <h3 class="stats-subhead">Bodyweight</h3>
+    <div id="bodyWeightCurrent" class="progress-pr"></div>
+    <div id="bodyWeightChart" class="chart-svg"></div>
   </div>
 </div>
 
@@ -320,6 +332,6 @@
 </div>
 
 <script type="module" src="bodymap.js"></script>
-<script src="app.js" defer></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

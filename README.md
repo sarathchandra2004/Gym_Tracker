@@ -6,18 +6,44 @@ calorie burn for each session.
 
 ## Features
 
-- **Exercise picker** — 32 common exercises across Chest, Back, Legs, Shoulders,
+- **Exercise picker** — common exercises across Chest, Back, Legs, Shoulders,
   Arms, Core, Cardio, and Full Body, each with a reference photo, sourced from the
-  public-domain [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (CC0).
-- **Daily log** — record sets, reps, and optional weight per exercise, browsable by date.
+  public-domain [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (CC0),
+  plus your own custom exercises. Each exercise shows its target muscle subgroup.
+- **Daily log** — record sets (with per-set reps/weight), browsable by date, with
+  up/down buttons to reorder exercises within a day (scoped per category) and
+  per-day session notes.
+- **3D body map** — a real anatomical 3D model highlighting which of 22 muscle
+  subgroups you've trained recently, with a front/back toggle; tap a muscle to
+  jump straight to exercises that target it.
+- **Routines** — save a named group of exercises and step through them one at a
+  time when logging, or get a routine suggested from muscles you haven't trained
+  this week.
+- **Rest timer** — quick presets or a custom duration, with an audible beep when done.
 - **Calorie estimate** — uses the MET (Metabolic Equivalent of Task) formula with
   standard values from the *Compendium of Physical Activities* (Ainsworth et al., 2011),
   combined with your bodyweight and estimated workout duration:
   `calories = MET × 3.5 × bodyweight(kg) / 200 × minutes`.
   This is a well-established estimation method, not an exact measurement —
   actual burn varies with effort, fitness level, and rest time.
+- **Stats** — a training-day streak, a 70-day heatmap, week/month summaries, muscle
+  coverage, a per-exercise weight-progress chart, a bodyweight-over-time chart (logged
+  automatically whenever you update your bodyweight in Settings), and a volume/tonnage
+  trend chart.
+- **"On this day" history** — when logging an exercise, see what you did for it
+  ~1 week, ~2 weeks, ~1 month, and ~3 months ago.
 - **Data storage** — everything is saved in your browser's local storage. No account,
   no server, works offline once loaded. Data stays on whichever device you use it on.
+  Export/import a JSON backup from Settings.
+
+## Code structure
+
+Plain ES modules under `js/` — no build step, no bundler. `index.html` loads
+`js/main.js` (`type="module"`), which imports from the other topic modules
+(`state.js`, `stats.js`, `dayLog.js`, `entrySheet.js`, `exercisePicker.js`,
+`bodyMapPanel.js`, `manageExercises.js`, `routines.js`, `settings.js`, `timer.js`,
+plus `constants.js`/`utils.js`). The 3D body-map rendering itself stays in the
+separately-loaded `bodymap.js` (uses a Three.js CDN import map in `index.html`).
 
 ## Running it
 

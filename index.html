@@ -23,7 +23,6 @@
   <h1>🏋️ Gym Tracker</h1>
   <div class="header-actions">
     <button id="statsBtn" class="icon-btn" aria-label="Stats">📊</button>
-    <button id="timerBtn" class="icon-btn" aria-label="Rest timer">⏱️</button>
     <button id="themeToggleBtn" class="icon-btn" aria-label="Toggle dark/light theme">🌙</button>
     <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙️</button>
   </div>
@@ -60,6 +59,13 @@
       <h3 class="bm-card-title">Muscle groups</h3>
       <div id="muscleGroupsList" class="bm-muscle-groups"></div>
     </div>
+  </div>
+</section>
+
+<section id="recommendSection" class="body-map hidden" aria-labelledby="recommendTitle">
+  <div class="bm-card">
+    <h3 id="recommendTitle" class="bm-card-title">Up Next</h3>
+    <div id="recommendList" class="recommend-list"></div>
   </div>
 </section>
 
@@ -177,14 +183,10 @@
       <input id="entrySetsCount" type="number" min="1" max="20" value="3" />
     </div>
     <div id="setsContainer" class="sets-container"></div>
-    <div class="field-row">
-      <label>Est. duration (min)</label>
-      <input id="entryDuration" type="number" min="0" step="0.1" />
-    </div>
     <div class="calorie-preview">
       Estimated burn: <strong id="entryCalories">0</strong> kcal
     </div>
-    <p class="hint">Estimate uses MET value × your bodyweight × duration. Adjust duration if you timed yourself.</p>
+    <p class="hint">Estimate uses MET value × your bodyweight, scaled by reps and weight on each set.</p>
     <button id="saveEntry" class="primary-btn">Add to Log</button>
   </div>
 </div>
@@ -254,31 +256,6 @@
     <h3 class="stats-subhead">Bodyweight</h3>
     <div id="bodyWeightCurrent" class="progress-pr"></div>
     <div id="bodyWeightChart" class="chart-svg"></div>
-  </div>
-</div>
-
-<!-- Rest timer overlay -->
-<div id="timerOverlay" class="overlay hidden">
-  <div class="sheet small">
-    <div class="sheet-header">
-      <h2>Rest Timer</h2>
-      <button id="closeTimer" class="icon-btn">✕</button>
-    </div>
-    <div id="timerDisplay" class="timer-display">01:00</div>
-    <div class="toggle-row">
-      <button class="toggle-btn timer-preset" data-secs="30">30s</button>
-      <button class="toggle-btn timer-preset" data-secs="60">60s</button>
-      <button class="toggle-btn timer-preset" data-secs="90">90s</button>
-      <button class="toggle-btn timer-preset" data-secs="120">120s</button>
-    </div>
-    <div class="field-row">
-      <label>Custom seconds</label>
-      <input id="timerCustomSecs" type="number" min="5" max="600" />
-    </div>
-    <div class="toggle-row">
-      <button id="timerStart" class="primary-btn">Start</button>
-      <button id="timerReset" class="toggle-btn">Reset</button>
-    </div>
   </div>
 </div>
 

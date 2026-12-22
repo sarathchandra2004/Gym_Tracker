@@ -1,4 +1,4 @@
-import { FALLBACK_IMAGE, REST_SECONDS_PER_SET, SECONDS_PER_REP } from "./constants.js";
+import { FALLBACK_IMAGE, SECONDS_PER_REP } from "./constants.js";
 import { state, findExercise, saveState } from "./state.js";
 import { capitalize, formatDateLabel, show, uid, showToast } from "./utils.js";
 import { findLastEntry, maxWeightForExercise, computeHistoryMilestones } from "./stats.js";
@@ -9,17 +9,15 @@ let selectedExercise = null;
 let editingEntryId = null;
 
 // ---------- Calorie estimate ----------
-function estimateDurationMinutes(setEntries) {
-  const totalSeconds = setEntries.reduce(
-    (sum, s) => sum + s.reps * SECONDS_PER_REP + REST_SECONDS_PER_SET,
-    0
-  );
-  return Math.round((totalSeconds / 60) * 10) / 10;
-}
-
-function estimateCalories(met, bodyWeightKg, durationMinutes) {
-  if (!bodyWeightKg || !met || !durationMinutes) return 0;
-  const calories = (met * 3.5 * bodyWeightKg) / 200 * durationMinutes;
+// MET-formula calories for the time spent on reps, scaled up by how heavy each set was
+// relative to bodyweight — so both reps performed and weight lifted move the estimate.
+function estimateCalories(met, bodyWeightKg, setEntries) {
+  if (!bodyWeightKg || !met || !setEntries.length) return 0;
+  const calories = setEntries.reduce((sum, s) => {
+    const minutes = ((s.reps || 0) * SECONDS_PER_REP) / 60;
+    const loadFactor = 1 + (s.weight || 0) / bodyWeightKg;
+    return sum + (met * 3.5 * bodyWeightKg) / 200 * minutes * loadFactor;
+  }, 0);
   return Math.round(calories);
 }
 
@@ -79,16 +77,15 @@ export function openEntrySheet(ex, editEntry) {
   }
 
   if (editEntry) {
-    document.getElementById("entryDuration").value = editEntry.duration;
     recalcCaloriePreview();
     hint.classList.add("hidden");
   } else if (lastEntry) {
     hint.textContent = `Prefilled from last time (${formatDateLabel(lastEntry.date)})`;
     hint.classList.remove("hidden");
-    updateDurationAndCalories();
+    recalcCaloriePreview();
   } else {
     hint.classList.add("hidden");
-    updateDurationAndCalories();
+    recalcCaloriePreview();
   }
 
   document.getElementById("saveEntry").textContent = editEntry ? "Save Changes" : "Add to Log";
@@ -127,16 +124,9 @@ export function readSetRows() {
   }));
 }
 
-export function updateDurationAndCalories() {
-  const duration = estimateDurationMinutes(readSetRows());
-  document.getElementById("entryDuration").value = duration;
-  recalcCaloriePreview();
-}
-
 export function recalcCaloriePreview() {
-  const duration = parseFloat(document.getElementById("entryDuration").value) || 0;
   const bw = state.settings.bodyWeightKg;
-  const cals = estimateCalories(selectedExercise ? selectedExercise.met : 0, bw, duration);
+  const cals = estimateCalories(selectedExercise ? selectedExercise.met : 0, bw, readSetRows());
   document.getElementById("entryCalories").textContent = bw ? cals : "— set bodyweight in Settings";
 }
 
@@ -148,8 +138,7 @@ export function saveEntry() {
     return;
   }
   const sets = readSetRows();
-  const duration = parseFloat(document.getElementById("entryDuration").value) || 0;
-  const calories = estimateCalories(selectedExercise.met, state.settings.bodyWeightKg, duration);
+  const calories = estimateCalories(selectedExercise.met, state.settings.bodyWeightKg, sets);
 
   const previousMax = maxWeightForExercise(selectedExercise.id, editingEntryId);
   const newMax = Math.max(0, ...sets.map((s) => s.weight || 0));
@@ -163,7 +152,7 @@ export function saveEntry() {
         ...dayEntries[idx],
         exerciseId: selectedExercise.id,
         exerciseName: selectedExercise.name,
-        sets, duration, calories,
+        sets, calories,
       };
     }
     editingEntryId = null;
@@ -173,7 +162,7 @@ export function saveEntry() {
       id: uid(),
       exerciseId: selectedExercise.id,
       exerciseName: selectedExercise.name,
-      sets, duration, calories,
+      sets, calories,
     });
   }
   saveState();

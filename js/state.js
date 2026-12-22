@@ -13,7 +13,6 @@ function withDefaults(parsed) {
   parsed.routines = parsed.routines || [];
   parsed.settings = parsed.settings || {};
   parsed.settings.theme = parsed.settings.theme || "dark";
-  parsed.settings.lastRestSeconds = parsed.settings.lastRestSeconds || 60;
   parsed.logs = parsed.logs || {};
   parsed.bodyWeightLog = parsed.bodyWeightLog || [];
   parsed.dayNotes = parsed.dayNotes || {};

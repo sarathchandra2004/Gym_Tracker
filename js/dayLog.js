@@ -4,6 +4,7 @@ import { formatDateLabel, shiftDate, todayStr } from "./utils.js";
 import { maxWeightForExercise } from "./stats.js";
 import { openEntrySheet } from "./entrySheet.js";
 import { renderBodyMap } from "./bodyMapPanel.js";
+import { renderRecommendCard } from "./recommend.js";
 
 let currentDate = todayStr();
 
@@ -77,7 +78,7 @@ export function renderDay() {
           <img src="${ex ? ex.image : FALLBACK_IMAGE}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
           <div class="details">
             <div class="name">${entry.exerciseName}</div>
-            <div class="meta">${entry.sets.length} sets: ${setsSummary} · ${entry.duration} min</div>
+            <div class="meta">${entry.sets.length} sets: ${setsSummary}</div>
           </div>
           <div class="cals">${isPR ? '<span class="pr-badge" title="All-time best weight">🏆</span>' : ""}${entry.calories} kcal</div>
           <div class="log-item-actions">
@@ -115,6 +116,7 @@ export function renderDay() {
     btn.addEventListener("click", () => moveEntry(btn.dataset.id, 1));
   });
   renderBodyMap();
+  renderRecommendCard();
 }
 
 function moveEntry(id, dir) {

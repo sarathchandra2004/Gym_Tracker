@@ -422,15 +422,6 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
 .chart-svg svg { width: 100%; height: auto; display: block; }
 .chart-svg .chart-empty { color: var(--text-dim); text-align: center; padding: 24px 8px; }
 
-.timer-display {
-  font-size: 3rem;
-  font-weight: 700;
-  text-align: center;
-  padding: 24px 0;
-  color: var(--accent);
-}
-.timer-display.done { color: var(--danger); }
-
 .routine-checklist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; max-height: 50vh; overflow-y: auto; }
 .routine-checklist .rc-group-header {
   font-size: 0.78rem;
@@ -733,6 +724,40 @@ main { padding: 0 16px; max-width: 480px; margin: 0 auto; }
   box-shadow: 0 2px 10px rgba(112, 214, 177, 0.28);
 }
 .bm-chip .bm-chip-check { font-weight: 700; }
+
+/* ---- Up Next (recommended flow) card ---- */
+.recommend-list { display: flex; flex-direction: column; gap: 14px; }
+.recommend-cat { display: flex; flex-direction: column; gap: 8px; }
+.recommend-cat-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--bm-text);
+}
+.recommend-cat-done {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.recommend-done-badge { font-size: 0.82rem; color: var(--bm-text-dim); }
+.recommend-done-lines { display: flex; flex-direction: column; gap: 4px; }
+.recommend-step-done {
+  font-size: 0.8rem;
+  color: var(--bm-accent);
+  text-transform: capitalize;
+}
+.recommend-chip {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 48px;
+}
+.recommend-chip-sub {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--bm-accent);
+}
 
 /* Tablet and up: all categories shown expanded, no accordion affordance */
 @media (min-width: 768px) {

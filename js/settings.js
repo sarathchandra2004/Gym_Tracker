@@ -1,6 +1,7 @@
 import { state, saveState, replaceState } from "./state.js";
 import { todayStr, show } from "./utils.js";
 import { renderBodyMap } from "./bodyMapPanel.js";
+import { renderRecommendCard } from "./recommend.js";
 
 function logBodyWeightEntry(kg) {
   const date = todayStr();
@@ -24,6 +25,7 @@ export function saveSettings() {
   saveState();
   show("settingsOverlay", false);
   renderBodyMap();
+  renderRecommendCard();
 }
 
 export function setTheme(theme) {

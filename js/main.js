@@ -3,6 +3,7 @@ import { state, setBaseExercises } from "./state.js";
 import { show } from "./utils.js";
 import { renderDay, renderHistory, goToPreviousDay, goToNextDay, wireDayNoteInput } from "./dayLog.js";
 import { renderBodyMap, openPickerForMuscle, wireBodyMapPanelEvents } from "./bodyMapPanel.js";
+import { renderRecommendCard, wireRecommendCardEvents } from "./recommend.js";
 import {
   renderCategoryTabs,
   renderExerciseGrid,
@@ -12,7 +13,6 @@ import {
 } from "./exercisePicker.js";
 import {
   renderSetRows,
-  updateDurationAndCalories,
   recalcCaloriePreview,
   saveEntry,
   clearEditingEntry,
@@ -28,7 +28,6 @@ import {
 } from "./settings.js";
 import { renderManageList, openExerciseForm, saveExerciseForm } from "./manageExercises.js";
 import { renderRoutinesList, openRoutineForm, saveRoutineForm, startRoutine, cancelRoutine } from "./routines.js";
-import { openTimer, stopTimerInterval, setTimerPreset, startTimer, resetTimer } from "./timer.js";
 import { renderStatsOverlay, renderSummary, renderProgressChart, computeSuggestedExercises } from "./stats.js";
 
 async function init() {
@@ -53,8 +52,10 @@ async function init() {
     window.BodyMap?.setMuscleClickHandler(openPickerForMuscle);
   }
   renderBodyMap();
+  renderRecommendCard();
 
   wireBodyMapPanelEvents();
+  wireRecommendCardEvents();
   wireDayNoteInput();
 
   document.getElementById("prevDay").addEventListener("click", goToPreviousDay);
@@ -106,10 +107,9 @@ async function init() {
   document.getElementById("entrySetsCount").addEventListener("input", (e) => {
     const count = Math.max(1, Math.min(20, parseInt(e.target.value) || 1));
     renderSetRows(count, true);
-    updateDurationAndCalories();
+    recalcCaloriePreview();
   });
-  document.getElementById("setsContainer").addEventListener("input", updateDurationAndCalories);
-  document.getElementById("entryDuration").addEventListener("input", recalcCaloriePreview);
+  document.getElementById("setsContainer").addEventListener("input", recalcCaloriePreview);
   document.getElementById("saveEntry").addEventListener("click", saveEntry);
 
   document.getElementById("settingsBtn").addEventListener("click", openSettings);
@@ -169,20 +169,6 @@ async function init() {
     show("routineFormOverlay", false);
     startRoutine({ exerciseIds });
   });
-
-  document.getElementById("timerBtn").addEventListener("click", openTimer);
-  document.getElementById("closeTimer").addEventListener("click", () => {
-    stopTimerInterval();
-    show("timerOverlay", false);
-  });
-  document.querySelectorAll(".timer-preset").forEach((btn) => {
-    btn.addEventListener("click", () => setTimerPreset(parseInt(btn.dataset.secs)));
-  });
-  document.getElementById("timerCustomSecs").addEventListener("change", (e) => {
-    setTimerPreset(Math.max(5, Math.min(600, parseInt(e.target.value) || 60)));
-  });
-  document.getElementById("timerStart").addEventListener("click", startTimer);
-  document.getElementById("timerReset").addEventListener("click", resetTimer);
 
   document.getElementById("statsBtn").addEventListener("click", () => {
     renderStatsOverlay();

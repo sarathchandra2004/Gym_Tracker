@@ -14,7 +14,8 @@
       "While keeping the back as straight as possible, bend your knees, bend forward and grasp the bar using a medium (shoulder width) overhand grip. This will be the starting position of the exercise. Tip: If it is difficult to hold on to the bar with this grip, alternate your grip or use wrist straps.",
       "While holding the bar, start the lift by pushing with your legs while simultaneously getting your torso to the upright position as you breathe out. In the upright position, stick your chest out and contract the back by bringing the shoulder blades back. Think of how the soldiers in the military look when they are in standing in attention."
     ],
-    "subgroup": "lower back"
+    "subgroup": "lower back",
+    "role": "primary"
   },
   {
     "id": "Bent_Over_Barbell_Row",
@@ -31,7 +32,8 @@
       "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
       "Then inhale and slowly lower the barbell back to the starting position."
     ],
-    "subgroup": "middle back"
+    "subgroup": "middle back",
+    "role": "primary"
   },
   {
     "id": "Close-Grip_Front_Lat_Pulldown",
@@ -48,7 +50,8 @@
       "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
       "As you have both arms extended in front of you - while holding the bar at the chosen grip width - bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position."
     ],
-    "subgroup": "lats"
+    "subgroup": "lats",
+    "role": "primary"
   },
   {
     "id": "Full_Range-Of-Motion_Lat_Pulldown",
@@ -64,7 +67,8 @@
       "Either standing or seated on a high bench, grasp two stirrup cables that are attached to the high pulleys. Grab with the opposing hand so your arms are crisscrossed about you and your palms are facing forward.",
       "Keeping your chest up and maintaining a slight arch in your lower back, pull the handles down as if you were doing a regular pulldown. The range of motion will be more of an arc. During the movement, rotate your hands so that in the bottom position your palms face each other rather than forward. Return slowly to the starting position and repeat."
     ],
-    "subgroup": "lats"
+    "subgroup": "lats",
+    "role": "primary"
   },
   {
     "id": "Underhand_Cable_Pulldowns",
@@ -81,7 +85,8 @@
       "Grab the pull-down bar with the palms facing your torso (a supinated grip). Make sure that the hands are placed closer than the shoulder width.",
       "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position."
     ],
-    "subgroup": "lats"
+    "subgroup": "lats",
+    "role": "primary"
   },
   {
     "id": "V-Bar_Pulldown",
@@ -98,7 +103,8 @@
       "Adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
       "Grab the V-bar with the palms facing each other (a neutral grip). Stick your chest out and lean yourself back slightly (around 30-degrees) in order to better engage the lats. This will be your starting position."
     ],
-    "subgroup": "lats"
+    "subgroup": "lats",
+    "role": "primary"
   },
   {
     "id": "Wide-Grip_Lat_Pulldown",
@@ -115,7 +121,8 @@
       "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
       "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position."
     ],
-    "subgroup": "lats"
+    "subgroup": "lats",
+    "role": "primary"
   },
   {
     "id": "Pullups",
@@ -132,7 +139,8 @@
       "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
       "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar."
     ],
-    "subgroup": "lats"
+    "subgroup": "lats",
+    "role": "primary"
   },
   {
     "id": "Seated_Cable_Rows",
@@ -149,7 +157,8 @@
       "Lean over as you keep the natural alignment of your back and grab the V-bar handles.",
       "With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise."
     ],
-    "subgroup": "middle back"
+    "subgroup": "middle back",
+    "role": "primary"
   },
   {
     "id": "Elevated_Cable_Rows",
@@ -166,7 +175,8 @@
       "Place it on the seat of the cable row machine.",
       "Sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked."
     ],
-    "subgroup": "lats"
+    "subgroup": "lats",
+    "role": "primary"
   },
   {
     "id": "Seated_One-arm_Cable_Pulley_Rows",
@@ -183,7 +193,8 @@
       "Lean over as you keep the natural alignment of your back and grab the single handle attachment with your left arm using a palms-down grip.",
       "With your arm extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lat as you hold the bar in front of you. The right arm can be kept by the waist. This is the starting position of the exercise."
     ],
-    "subgroup": "middle back"
+    "subgroup": "middle back",
+    "role": "primary"
   },
   {
     "id": "Straight-Arm_Pulldown",
@@ -200,7 +211,8 @@
       "Bend your torso forward at the waist by around 30-degrees with your arms fully extended in front of you and a slight bend at the elbows. If your arms are not fully extended then you need to step a bit more backwards until they are. Once your arms are fully extended and your torso is slightly bent at the waist, tighten the lats and then you are ready to begin.",
       "While keeping the arms straight, pull the bar down by contracting the lats until your hands are next to the side of the thighs. Breathe out as you perform this step."
     ],
-    "subgroup": "lats"
+    "subgroup": "lats",
+    "role": "finisher"
   },
   {
     "id": "Barbell_Curl",
@@ -217,7 +229,8 @@
       "While holding the upper arms stationary, curl the weights forward while contracting the biceps as you breathe out. Tip: Only the forearms should move.",
       "Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second and squeeze the biceps hard."
     ],
-    "subgroup": "biceps long head"
+    "subgroup": "biceps long head",
+    "role": "primary"
   },
   {
     "id": "Standing_Biceps_Cable_Curl",
@@ -234,7 +247,8 @@
       "While holding the upper arms stationary, curl the weights while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second as you squeeze the muscle.",
       "Slowly begin to bring the curl bar back to starting position as your breathe in."
     ],
-    "subgroup": "biceps long head"
+    "subgroup": "biceps long head",
+    "role": "primary"
   },
   {
     "id": "Standing_One-Arm_Cable_Curl",
@@ -251,7 +265,8 @@
       "Make sure that your upper arm is stationary, perpendicular to the floor with elbows in and palms facing forward. Your non lifting arm should be grabbing your waist. This will allow you to keep your balance.",
       "Slowly begin to curl the single handle upwards while keeping the upper arm stationary until your forearm touches your bicep while exhaling. Tip: Only the forearm should move."
     ],
-    "subgroup": "biceps long head"
+    "subgroup": "biceps long head",
+    "role": "primary"
   },
   {
     "id": "Concentration_Curls",
@@ -268,7 +283,8 @@
       "Use your right arm to pick the dumbbell up. Place the back of your right upper arm on the top of your inner right thigh. Rotate the palm of your hand until it is facing forward away from your thigh. Tip: Your arm should be extended and the dumbbell should be above the floor. This will be your starting position.",
       "While holding the upper arm stationary, curl the weights forward while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level. Tip: At the top of the movement make sure that the little finger of your arm is higher than your thumb. This guarantees a good contraction. Hold the contracted position for a second as you squeeze the biceps."
     ],
-    "subgroup": "biceps short head"
+    "subgroup": "biceps short head",
+    "role": "finisher"
   },
   {
     "id": "Dumbbell_Bicep_Curl",
@@ -285,7 +301,8 @@
       "Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps.",
       "Then, inhale and slowly begin to lower the dumbbells back to the starting position."
     ],
-    "subgroup": "biceps long head"
+    "subgroup": "biceps long head",
+    "role": "primary"
   },
   {
     "id": "Hammer_Curls",
@@ -302,7 +319,8 @@
       "The palms of the hands should be facing your torso. This will be your starting position.",
       "Now, while holding your upper arm stationary, exhale and curl the weight forward while contracting the biceps. Continue to raise the weight until the biceps are fully contracted and the dumbbell is at shoulder level. Hold the contracted position for a brief moment as you squeeze the biceps. Tip: Focus on keeping the elbow stationary and only moving your forearm."
     ],
-    "subgroup": "brachialis"
+    "subgroup": "brachialis",
+    "role": "primary"
   },
   {
     "id": "Two-Arm_Dumbbell_Preacher_Curl",
@@ -319,7 +337,8 @@
       "As you breathe in, slowly lower the dumbbells until your upper arm is extended and the biceps is fully stretched.",
       "As you exhale, use the biceps to curl the weights up until your biceps is fully contracted and the dumbbells are at shoulder height."
     ],
-    "subgroup": "biceps short head"
+    "subgroup": "biceps short head",
+    "role": "finisher"
   },
   {
     "id": "Machine_Preacher_Curls",
@@ -336,7 +355,8 @@
       "Place the back of your upper arms (your triceps) on the preacher pad provided and grab the handles using an underhand grip (palms facing up). Tip: Make sure that when you place the arms on the pad you keep the elbows in. This will be your starting position.",
       "Now lift the handles as you exhale and you contract the biceps. At the top of the position make sure that you hold the contraction for a second. Tip: Only the forearms should move. The upper arms should remain stationary and on the pad at all times."
     ],
-    "subgroup": "biceps short head"
+    "subgroup": "biceps short head",
+    "role": "finisher"
   },
   {
     "id": "Rope_Jumping",
@@ -368,7 +388,8 @@
       "From the starting position, breathe in and begin coming down slowly until the bar touches your middle chest.",
       "After a brief pause, push the bar back to the starting position as you breathe out. Focus on pushing the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position at the top of the motion, hold for a second and then start coming down slowly again. Tip: Ideally, lowering the weight should take about twice as long as raising it."
     ],
-    "subgroup": "mid chest"
+    "subgroup": "mid chest",
+    "role": "primary"
   },
   {
     "id": "Cable_Crossover",
@@ -385,7 +406,8 @@
       "Step forward in front of an imaginary straight line between both pulleys while pulling your arms together in front of you. Your torso should have a small forward bend from the waist. This will be your starting position.",
       "With a slight bend on your elbows in order to prevent stress at the biceps tendon, extend your arms to the side (straight out at both sides) in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms and torso should remain stationary; the movement should only occur at the shoulder joint."
     ],
-    "subgroup": "lower chest"
+    "subgroup": "lower chest",
+    "role": "finisher"
   },
   {
     "id": "Low_Cable_Crossover",
@@ -402,7 +424,8 @@
       "Step forward, gaining tension in the pulleys. Your palms should be facing forward, hands below the waist, and your arms straight. This will be your starting position.",
       "With a slight bend in your arms, draw your hands upward and toward the midline of your body. Your hands should come together in front of your chest, palms facing up."
     ],
-    "subgroup": "upper chest"
+    "subgroup": "upper chest",
+    "role": "finisher"
   },
   {
     "id": "Dumbbell_Flyes",
@@ -419,7 +442,8 @@
       "Then using your thighs to help raise the dumbbells, lift the dumbbells one at a time so you can hold them in front of you at shoulder width with the palms of your hands facing each other. Raise the dumbbells up like you're pressing them, but stop and hold just before you lock out. This will be your starting position.",
       "With a slight bend on your elbows in order to prevent stress at the biceps tendon, lower your arms out at both sides in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms should remain stationary; the movement should only occur at the shoulder joint."
     ],
-    "subgroup": "mid chest"
+    "subgroup": "mid chest",
+    "role": "finisher"
   },
   {
     "id": "Incline_Dumbbell_Press",
@@ -436,7 +460,8 @@
       "Then, using your thighs to help push the dumbbells up, lift the dumbbells one at a time so that you can hold them at shoulder width.",
       "Once you have the dumbbells raised to shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position."
     ],
-    "subgroup": "upper chest"
+    "subgroup": "upper chest",
+    "role": "primary"
   },
   {
     "id": "Pushups",
@@ -453,7 +478,26 @@
       "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
       "Now breathe out and press your upper body back up to the starting position while squeezing your chest."
     ],
-    "subgroup": "mid chest"
+    "subgroup": "mid chest",
+    "role": "primary"
+  },
+  {
+    "id": "Pectoral_Fly_Machine",
+    "name": "Pectoral Fly Machine",
+    "category": "Chest",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "image": "",
+    "met": 3.5,
+    "instructions": [
+      "Sit in the machine with your back flat against the pad and grasp a handle in each hand, elbows slightly bent at roughly shoulder height.",
+      "With a controlled motion, bring your arms together in front of your chest in a wide arc, squeezing your chest at the point where the handles meet.",
+      "Slowly return to the starting position, allowing your chest to stretch, and repeat. Keep the motion at the shoulder joint \u2014 avoid using momentum."
+    ],
+    "subgroup": "mid chest",
+    "role": "finisher"
   },
   {
     "id": "Crunches",
@@ -470,7 +514,8 @@
       "Now place your hands lightly on either side of your head keeping your elbows in. Tip: Don't lock your fingers behind your head.",
       "While pushing the small of your back down in the floor to better isolate your abdominal muscles, begin to roll your shoulders off the floor."
     ],
-    "subgroup": "upper abs"
+    "subgroup": "upper abs",
+    "role": "primary"
   },
   {
     "id": "Mountain_Climbers",
@@ -486,7 +531,8 @@
       "Begin in a pushup position, with your weight supported by your hands and toes. Flexing the knee and hip, bring one leg until the knee is approximately under the hip. This will be your starting position.",
       "Explosively reverse the positions of your legs, extending the bent leg until the leg is straight and supported by the toe, and bringing the other foot up with the hip and knee flexed. Repeat in an alternating fashion for 20-30 seconds."
     ],
-    "subgroup": "lower abs"
+    "subgroup": "lower abs",
+    "role": "finisher"
   },
   {
     "id": "Plank",
@@ -502,7 +548,8 @@
       "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
       "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
     ],
-    "subgroup": "lower abs"
+    "subgroup": "lower abs",
+    "role": "primary"
   },
   {
     "id": "Russian_Twist",
@@ -519,7 +566,8 @@
       "Elevate your upper body so that it creates an imaginary V-shape with your thighs. Your arms should be fully extended in front of you perpendicular to your torso and with the hands clasped. This is the starting position.",
       "Twist your torso to the right side until your arms are parallel with the floor while breathing out."
     ],
-    "subgroup": "obliques"
+    "subgroup": "obliques",
+    "role": "primary"
   },
   {
     "id": "Sit-Up",
@@ -536,7 +584,8 @@
       "Place your hands behind your head and lock them together by clasping your fingers. This is the starting position.",
       "Elevate your upper body so that it creates an imaginary V-shape with your thighs. Breathe out when performing this part of the exercise."
     ],
-    "subgroup": "upper abs"
+    "subgroup": "upper abs",
+    "role": "primary"
   },
   {
     "id": "One-Arm_Kettlebell_Swings",
@@ -581,7 +630,8 @@
       "Roll the bar so that it is directly above your hips, and lean back against the bench so that your shoulder blades are near the top of it.",
       "Begin the movement by driving through your feet, extending your hips vertically through the bar. Your weight should be supported by your shoulder blades and your feet. Extend as far as possible, then reverse the motion to return to the starting position."
     ],
-    "subgroup": "glutes"
+    "subgroup": "glutes",
+    "role": "primary"
   },
   {
     "id": "Barbell_Squat",
@@ -598,7 +648,8 @@
       "Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
       "Step away from the rack and position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances discussed in the foot stances section)."
     ],
-    "subgroup": "quadriceps"
+    "subgroup": "quadriceps",
+    "role": "primary"
   },
   {
     "id": "Dumbbell_Lunges",
@@ -615,7 +666,8 @@
       "Step forward with your right leg around 2 feet or so from the foot being left stationary behind and lower your upper body down, while keeping the torso upright and maintaining balance. Inhale as you go down. Note: As in the other exercises, do not allow your knee to go forward beyond your toes as you come down, as this will put undue stress on the knee joint. Make sure that you keep your front shin perpendicular to the ground.",
       "Using mainly the heel of your foot, push up and go back to the starting position as you exhale."
     ],
-    "subgroup": "quadriceps"
+    "subgroup": "quadriceps",
+    "role": "primary"
   },
   {
     "id": "Leg_Extensions",
@@ -632,7 +684,8 @@
       "Using your quadriceps, extend your legs to the maximum as you exhale. Ensure that the rest of the body remains stationary on the seat. Pause a second on the contracted position.",
       "Slowly lower the weight back to the original position as you inhale, ensuring that you do not go past the 90-degree angle limit."
     ],
-    "subgroup": "quadriceps"
+    "subgroup": "quadriceps",
+    "role": "finisher"
   },
   {
     "id": "Leg_Press",
@@ -649,7 +702,8 @@
       "Lower the safety bars holding the weighted platform in place and press the platform all the way up until your legs are fully extended in front of you. Tip: Make sure that you do not lock your knees. Your torso and the legs should make a perfect 90-degree angle. This will be your starting position.",
       "As you inhale, slowly lower the platform until your upper and lower legs make a 90-degree angle."
     ],
-    "subgroup": "quadriceps"
+    "subgroup": "quadriceps",
+    "role": "primary"
   },
   {
     "id": "Romanian_Deadlift",
@@ -666,7 +720,8 @@
       "Bend the knees slightly and keep the shins vertical, hips back and back straight. This will be your starting position.",
       "Keeping your back and arms completely straight at all times, use your hips to lift the bar as you exhale. Tip: The movement should not be fast but steady and under control."
     ],
-    "subgroup": "hamstrings"
+    "subgroup": "hamstrings",
+    "role": "primary"
   },
   {
     "id": "Standing_Calf_Raises",
@@ -683,7 +738,8 @@
       "Place your shoulders under the pads provided and position your toes facing forward (or using any of the two other positions described at the beginning of the chapter). The balls of your feet should be secured on top of the calf block with the heels extending off it. Push the lever up by extending your hips and knees until your torso is standing erect. The knees should be kept with a slight bend; never locked. Toes should be facing forward, outwards or inwards as described at the beginning of the chapter. This will be your starting position.",
       "Raise your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending at any time. Hold the contracted position by a second before you start to go back down."
     ],
-    "subgroup": "calves"
+    "subgroup": "calves",
+    "role": "finisher"
   },
   {
     "id": "Arnold_Dumbbell_Press",
@@ -700,7 +756,8 @@
       "Now to perform the movement, raise the dumbbells as you rotate the palms of your hands until they are facing forward.",
       "Continue lifting the dumbbells until your arms are extended above you in straight arm position. Breathe out as you perform this portion of the movement."
     ],
-    "subgroup": "front delts"
+    "subgroup": "front delts",
+    "role": "primary"
   },
   {
     "id": "Barbell_Shoulder_Press",
@@ -717,7 +774,8 @@
       "Once you pick up the barbell with the correct grip width, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
       "Lower the bar down to the shoulders slowly as you inhale."
     ],
-    "subgroup": "front delts"
+    "subgroup": "front delts",
+    "role": "primary"
   },
   {
     "id": "Cable_Seated_Lateral_Raise",
@@ -734,7 +792,8 @@
       "Now sit at the edge of the flat bench behind you with your feet placed in front of your knees.",
       "Bend forward while keeping your back flat and rest your torso on the thighs."
     ],
-    "subgroup": "side delts"
+    "subgroup": "side delts",
+    "role": "finisher"
   },
   {
     "id": "Side_Lateral_Raise",
@@ -751,7 +810,8 @@
       "While maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.",
       "Lower the dumbbells back down slowly to the starting position as you inhale."
     ],
-    "subgroup": "side delts"
+    "subgroup": "side delts",
+    "role": "finisher"
   },
   {
     "id": "Face_Pull",
@@ -766,7 +826,8 @@
     "instructions": [
       "Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."
     ],
-    "subgroup": "rear delts"
+    "subgroup": "rear delts",
+    "role": "finisher"
   },
   {
     "id": "Dips_-_Triceps_Version",
@@ -783,7 +844,8 @@
       "Now, inhale and slowly lower yourself downward. Your torso should remain upright and your elbows should stay close to your body. This helps to better focus on tricep involvement. Lower yourself until there is a 90 degree angle formed between the upper arm and forearm.",
       "Then, exhale and push your torso back up using your triceps to bring your body back to the starting position."
     ],
-    "subgroup": "triceps lateral head"
+    "subgroup": "triceps lateral head",
+    "role": "primary"
   },
   {
     "id": "Triceps_Pushdown",
@@ -800,6 +862,7 @@
       "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. This is your starting position.",
       "Using the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement."
     ],
-    "subgroup": "triceps lateral head"
+    "subgroup": "triceps lateral head",
+    "role": "finisher"
   }
 ]

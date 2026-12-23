@@ -57,14 +57,14 @@ export function renderRecommendCard() {
         return `
           <div class="recommend-cat recommend-cat-done">
             <span class="recommend-cat-name">${cat}</span>
-            <span class="recommend-done-badge">✅ Flow complete</span>
+            <span class="recommend-done-badge"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Flow complete</span>
           </div>`;
       }
       const doneLines = steps
         .filter((s) => s.satisfied)
         .map(
           (s) => `
-            <div class="recommend-step-done">✓ ${capitalize(s.step.subgroup)} (${s.step.role}) — done today</div>`
+            <div class="recommend-step-done"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> ${capitalize(s.step.subgroup)} (${s.step.role}) — done today</div>`
         )
         .join("");
       const chips = steps

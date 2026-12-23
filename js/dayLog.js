@@ -80,10 +80,10 @@ export function renderDay() {
             <div class="name">${entry.exerciseName}</div>
             <div class="meta">${entry.sets.length} sets: ${setsSummary}</div>
           </div>
-          <div class="cals">${isPR ? '<span class="pr-badge" title="All-time best weight">🏆</span>' : ""}${entry.calories} kcal</div>
+          <div class="cals">${isPR ? '<span class="pr-badge" title="All-time best weight"><svg class="icon" aria-hidden="true"><use href="#icon-trophy"/></svg></span>' : ""}${entry.calories} kcal</div>
           <div class="log-item-actions">
-            <button class="edit-btn" data-id="${entry.id}">✎</button>
-            <button class="delete-btn" data-id="${entry.id}">✕</button>
+            <button class="edit-btn" data-id="${entry.id}" aria-label="Edit"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg></button>
+            <button class="delete-btn" data-id="${entry.id}" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
           </div>
         `;
         list.appendChild(row);

@@ -26,7 +26,7 @@ import {
   exportData,
   importData,
 } from "./settings.js";
-import { renderManageList, openExerciseForm, saveExerciseForm } from "./manageExercises.js";
+import { renderManageList, openExerciseForm, saveExerciseForm, deleteExercise } from "./manageExercises.js";
 import { renderRoutinesList, openRoutineForm, saveRoutineForm, startRoutine, cancelRoutine } from "./routines.js";
 import { renderStatsOverlay, renderSummary, renderProgressChart, computeSuggestedExercises } from "./stats.js";
 
@@ -135,6 +135,11 @@ async function init() {
   document.getElementById("addNewExerciseBtn").addEventListener("click", () => openExerciseForm(null));
   document.getElementById("closeExerciseForm").addEventListener("click", () => show("exerciseFormOverlay", false));
   document.getElementById("saveExerciseForm").addEventListener("click", saveExerciseForm);
+  document.getElementById("deleteExerciseBtn").addEventListener("click", () => {
+    deleteExercise(document.getElementById("exerciseForm").dataset.editingId);
+    show("exerciseFormOverlay", false);
+    show("manageOverlay", true);
+  });
 
   document.getElementById("startRoutineBtn").addEventListener("click", () => {
     renderRoutinesList();

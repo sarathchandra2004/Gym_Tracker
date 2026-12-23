@@ -21,8 +21,8 @@ export function renderManageList() {
         <div class="meta">${ex.category} · ${ex.met} MET</div>
       </div>
       <div class="manage-item-actions">
-        <button class="edit-ex-btn" data-id="${ex.id}">✎</button>
-        ${custom ? `<button class="delete-ex-btn" data-id="${ex.id}">✕</button>` : ""}
+        <button class="edit-ex-btn" data-id="${ex.id}" aria-label="Edit"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg></button>
+        ${custom ? `<button class="delete-ex-btn" data-id="${ex.id}" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>` : ""}
       </div>
     `;
     list.appendChild(row);

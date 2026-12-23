@@ -22,9 +22,9 @@ export function renderRoutinesList() {
         <div class="meta">${routine.exerciseIds.length} exercises</div>
       </div>
       <div class="manage-item-actions">
-        <button class="start-routine-btn" data-id="${routine.id}">▶</button>
-        <button class="edit-routine-btn" data-id="${routine.id}">✎</button>
-        <button class="delete-routine-btn" data-id="${routine.id}">✕</button>
+        <button class="start-routine-btn" data-id="${routine.id}" aria-label="Start routine"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></button>
+        <button class="edit-routine-btn" data-id="${routine.id}" aria-label="Edit"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg></button>
+        <button class="delete-routine-btn" data-id="${routine.id}" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
       </div>
     `;
     list.appendChild(row);

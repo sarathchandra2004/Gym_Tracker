@@ -53,7 +53,7 @@ function renderMuscleGroupsCard(flat) {
         .map((sub) => {
           const trained = !!flat[sub];
           return `<button type="button" class="bm-chip ${trained ? "trained" : ""}" data-sub="${sub}" aria-pressed="${trained}">${
-            trained ? '<span class="bm-chip-check" aria-hidden="true">✓</span>' : ""
+            trained ? '<svg class="icon bm-chip-check" aria-hidden="true"><use href="#icon-check"/></svg>' : ""
           }${capitalize(sub)}</button>`;
         })
         .join("");

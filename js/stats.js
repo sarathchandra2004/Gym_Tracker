@@ -198,7 +198,8 @@ export function exercisesWithHistory() {
 let summaryPeriodDays = 7;
 
 export function renderStatsOverlay() {
-  document.getElementById("streakLine").textContent = `🔥 ${computeStreak()} day streak`;
+  document.getElementById("streakLine").innerHTML =
+    `<svg class="icon" aria-hidden="true" style="color:var(--accent)"><use href="#icon-flame"/></svg> ${computeStreak()} day streak`;
   renderHeatmap();
   renderSummary(summaryPeriodDays);
   renderVolumeChart();
@@ -240,7 +241,7 @@ export function renderMuscleCoverage(days) {
       const chips = Object.entries(subs)
         .map(
           ([sub, trained]) =>
-            `<span class="muscle-chip ${trained ? "trained" : ""}">${trained ? "✓ " : ""}${sub}</span>`
+            `<span class="muscle-chip ${trained ? "trained" : ""}">${trained ? '<svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> ' : ""}${sub}</span>`
         )
         .join("");
       return `<div class="muscle-cat-block"><div class="muscle-cat-label">${cat}</div><div class="muscle-chip-row">${chips}</div></div>`;
